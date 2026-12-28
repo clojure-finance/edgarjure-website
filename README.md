@@ -21,11 +21,13 @@ bb build   # write the site to public/edgarjure-website/
   - `config.clj`: base path, edgarjure's version, external addresses
   - `layout.clj`: page frame (head, top bar, footer) and code blocks
   - `home.clj`: the home page
+  - `as_of.clj`: the home page's interactive demo of `:as-of` (its data and text)
   - `guide.clj`: the guide, one page with the most common tasks
   - `site.clj`: the map of pages, and the build
   - `serve.clj`: the preview
 - `resources/public/`: files copied to the site as they are
   - `css/site.css`: all styles, plain CSS; colours are variables at the top and follow the system's light or dark setting
+  - `js/site.js`: copy buttons, the guide's contents and the demo; the pages work without it
   - `img/`: images
 - `test/`: the site's tests
 

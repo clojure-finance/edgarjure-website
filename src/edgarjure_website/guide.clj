@@ -140,20 +140,23 @@
     :description "How to use edgarjure: setup, financial statements, point-in-time data, filings, ownership and bulk downloads."
     :path "/guide/"
     :body
-    (list
-     [:section.intro
-      [:h1 "Guide"]
-      [:p.lead "The most common tasks, each with code to paste into a REPL."]
-      [:nav.contents {:aria-label "On this page"}
-       [:ul
-        (for [[id heading] sections]
-          [:li [:a {:href (str "#" id)} heading]])]]]
-     (for [[id heading content] sections]
-       [:section {:id id} [:h2 heading] content])
-     [:section
-      [:h2 "More"]
-      [:p "The " [:a {:href (str config/repo-url "#readme")} "README"]
-       " covers every option and known limitation, and "
-       [:a {:href config/cljdoc-url} "cljdoc"] " has the API reference. "
-       "Questions and bug reports are welcome on "
-       [:a {:href (str config/repo-url "/issues")} "GitHub"] "."]])}))
+    [:div.guide
+     [:nav.contents {:aria-label "On this page"}
+      [:ul
+       (for [[id heading] sections]
+         [:li [:a {:href (str "#" id)} heading]])]]
+     [:div.text
+      [:section.intro
+       [:h1 "Guide"]
+       [:p.lead "The most common tasks, each with code to paste into a REPL."]]
+      (for [[id heading content] sections]
+        [:section {:id id}
+         [:h2 [:a {:href (str "#" id)} heading]]
+         content])
+      [:section
+       [:h2 "More"]
+       [:p "The " [:a {:href (str config/repo-url "#readme")} "README"]
+        " covers every option and known limitation, and "
+        [:a {:href config/cljdoc-url} "cljdoc"] " has the API reference. "
+        "Questions and bug reports are welcome on "
+        [:a {:href (str config/repo-url "/issues")} "GitHub"] "."]]]]}))
