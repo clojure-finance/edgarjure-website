@@ -72,7 +72,12 @@
       [:meta {:charset "utf-8"}]
       [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
       [:title title]
-      (when description [:meta {:name "description" :content description}])
+      (when description
+        (list [:meta {:name "description" :content description}]
+              ;; For link previews
+              [:meta {:property "og:title" :content title}]
+              [:meta {:property "og:description" :content description}]
+              [:meta {:property "og:type" :content "website"}]))
       [:link {:rel "icon" :type "image/svg+xml" :href (url "/img/favicon.svg")}]
       [:link {:rel "stylesheet" :href (url "/css/site.css")}]
       [:script {:src (url "/js/site.js") :defer true}]]

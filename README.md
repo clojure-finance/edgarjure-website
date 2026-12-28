@@ -41,7 +41,7 @@ Build internal addresses with `config/url`: it adds the base path, and `bb test`
 
 ### On an edgarjure Release
 
-Set `version` in `config.clj`. The outputs on the home page and in the guide are from real runs, so run those snippets again and update what changed (also after Apple's new 10-K each autumn).
+Set `version` in `config.clj`. The outputs on the home page and in the guide are from real runs, so run those snippets again with the new version and update what changed (also after Apple's new 10-K each autumn). The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
 
 ## Deploying
 

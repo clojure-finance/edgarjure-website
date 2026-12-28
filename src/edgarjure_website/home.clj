@@ -5,7 +5,7 @@
             [edgarjure-website.layout :as layout]))
 
 (def ^:private example
-  "The example in the README of edgarjure, with the output of a real run."
+  "As in the README of edgarjure, with the output of a real run."
   "(require '[edgar.api :as e]
          '[tech.v3.dataset :as ds])
 
@@ -27,7 +27,7 @@
     "Income statement, balance sheet, cash flow and ratios. The many tags companies use are mapped to one set of line items."
     "statements"]
    ["No look-ahead bias"
-    "With :as-of, statements and panels contain only what had been filed by a given date."
+    (list "With " [:code ":as-of"] ", statements and panels contain only what had been filed by a given date.")
     "as-of"]
    ["Whole markets at once"
     "One line item for every SEC filer in a single call, or a panel of companies over time."
@@ -67,8 +67,8 @@
      [:section.split
       [:div
        [:h2 "From ticker to dataset"]
-       [:p "Apple's net income for the last three years. Every result is a "
-        [:code "tech.ml.dataset"] ", so you can filter, join and model it right away."]]
+       [:p "Apple's net income for the last three years. Statements, facts and panels are "
+        [:code "tech.ml.dataset"] " datasets, so you can filter, join and model them right away."]]
       (layout/code example)]
      [:section
       [:h2 "What it does"]

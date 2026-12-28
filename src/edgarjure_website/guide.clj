@@ -1,7 +1,7 @@
 (ns edgarjure-website.guide
   "The guide: setup and the most common tasks, on one page. The outputs are
   from real runs of the release in `config/version`."
-  (:require [edgarjure-website.config :as config]
+  (:require [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.layout :as layout]))
 
 (def ^:private setup
@@ -111,7 +111,9 @@
      [:p "For backtests and event studies, " [:code ":as-of"] " leaves out everything filed "
       "after the given date, later restatements included."]
      (layout/code as-of)
-     [:p "The date is that of the SEC filing. Earnings are often announced earlier."])]
+     [:p "The " [:a {:href (url "/")} "home page"] " shows the effect of a restatement on "
+      "Apple's figures. "
+      "The date is that of the SEC filing. Earnings are often announced earlier."])]
    ["many-companies" "Many companies at once"
     (list
      (layout/code many-companies)
