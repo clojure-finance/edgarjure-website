@@ -1,14 +1,10 @@
 (ns edgarjure-website.home
   "The home page."
-  (:require [edgarjure-website.config :as config]
+  (:require [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.layout :as layout]))
 
-(def ^:private install
-  (str "{:deps {com.github.clojure-finance/edgarjure {:mvn/version \""
-       config/version "\"}}}"))
-
 (def ^:private example
-  "Code and output from the README of edgarjure."
+  "The example in the README of edgarjure, with the output of a real run."
   "(require '[edgar.api :as e]
          '[tech.v3.dataset :as ds])
 
@@ -18,10 +14,11 @@
 (-> (e/income \"AAPL\" :shape :wide)
     (ds/select-columns [:end \"Net Income\"])
     (ds/head 3))
-;=> | :end       | Net Income   |
-;   | 2025-09-27 | 112010000000 |
-;   | 2024-09-28 |  93736000000 |
-;   | 2023-09-30 |  96995000000 |")
+;=> |       :end |   Net Income |
+;   |------------|-------------:|
+;   | 2026-09-26 | 1.321750E+11 |
+;   | 2025-09-27 | 1.120100E+11 |
+;   | 2024-09-28 | 9.373600E+10 |")
 
 (def ^:private features
   [["Financial statements"
@@ -47,7 +44,7 @@
        "research. No API key, no paid service."]]
      [:section
       [:h2 "Install"]
-      (layout/code install)
+      (layout/code config/install)
       [:p "Needs Clojure 1.12 and Java 21 or newer. Releases are on "
        [:a {:href config/clojars-url} "Clojars"] "."]]
      [:section
@@ -58,6 +55,7 @@
       [:dl.features
        (for [[title text] features]
          [:div [:dt title] [:dd text]])]
-      [:p "The " [:a {:href (str config/repo-url "#readme")} "README"]
-       " has the full tour, and " [:a {:href config/cljdoc-url} "cljdoc"]
-       " the API reference."]])}))
+      [:p "Start with the " [:a {:href (url "/guide/")} "guide"] ". The "
+       [:a {:href (str config/repo-url "#readme")} "README"]
+       " covers every option, and " [:a {:href config/cljdoc-url} "cljdoc"]
+       " has the API reference."]])}))

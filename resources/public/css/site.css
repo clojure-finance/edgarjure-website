@@ -141,3 +141,9 @@ main section { margin-top: 3rem; }
 
 .features dt { color: var(--ink-strong); font-weight: 650; }
 .features dd { margin: 0.25rem 0 0; }
+
+.contents ul {
+  columns: 16rem;
+  margin: 1.5rem 0 0;
+  padding-left: 1.25rem;
+}

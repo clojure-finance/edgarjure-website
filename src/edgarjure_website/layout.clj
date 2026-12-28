@@ -6,7 +6,8 @@
 
 (def ^:private nav
   "The top bar's links: label and address."
-  [["API docs" config/cljdoc-url]
+  [["Guide" (url "/guide/")]
+   ["API docs" config/cljdoc-url]
    ["GitHub" config/repo-url]])
 
 (defn- top-bar [path]

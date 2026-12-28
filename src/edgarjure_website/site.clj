@@ -3,6 +3,7 @@
   (:require [babashka.fs :as fs]
             [clojure.string :as str]
             [edgarjure-website.config :as config :refer [url]]
+            [edgarjure-website.guide :as guide]
             [edgarjure-website.home :as home]
             [edgarjure-website.layout :as layout]))
 
@@ -28,6 +29,7 @@
   slash becomes an `index.html` in that folder."
   []
   {"/" home/page
+   "/guide/" guide/page
    "/404.html" not-found-page})
 
 (defn page-file

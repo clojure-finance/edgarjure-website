@@ -10,6 +10,11 @@
   "The edgarjure release the site documents."
   "0.5.14")
 
+(def install
+  "The deps.edn entry for edgarjure."
+  (str "{:deps {com.github.clojure-finance/edgarjure {:mvn/version \""
+       version "\"}}}"))
+
 (def repo-url "https://github.com/clojure-finance/edgarjure")
 
 (def cljdoc-url "https://cljdoc.org/d/com.github.clojure-finance/edgarjure")
