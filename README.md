@@ -37,7 +37,7 @@ bb og-image  # redraw the picture for link previews (needs Chrome)
   - `serve.clj`: the preview
 - `resources/public/`: files copied to the site as they are
   - `css/site.css`: all styles, plain CSS; colours are variables at the top and follow the system's light or dark setting
-  - `js/site.js`: copy buttons, search, sortable tables, the guide's sidebar and the demo; the pages work without it
+  - `js/site.js`: copy buttons, search, the guide's sidebar and the demo; the pages work without it
   - `img/`: images
 - `test/`: the site's tests
 
@@ -67,7 +67,7 @@ After a change, run `bb record` and commit `outputs.edn`; `bb test` fails while 
 
 ### On an edgarjure Release
 
-Set the version in `deps.edn`, run `bb record` and read the diff of `examples/outputs.edn`: the text around an example may have to follow, above all in `guide/study.clj`, on the home page and in `guide/compustat.clj`, which quote results. Do the same after Apple's new 10-K each autumn. The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
+Set the version in `deps.edn`, run `bb record` and read the diff of `examples/outputs.edn`: the text around an example may have to follow, above all in `guide/study.clj` and on the home page, which quote results. Do the same after Apple's new 10-K each autumn. The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
 
 ## Deploying
 

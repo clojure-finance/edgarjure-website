@@ -34,7 +34,7 @@
       [:p "Without " [:code ":shape :wide"] ", each row also has the numerator and the denominator, "
        "so you can check a ratio against the filing. "
        [:code "(e/ratio-definitions)"] " says what each one is made of."])]
-    ["views" "Four views of the same facts"
+    ["views" "Views of the same facts"
      (list
       [:p "Choose how far edgarjure should go in making companies comparable."]
       (example "statements" "views")
@@ -44,18 +44,11 @@
        [:dt [:code ":normalized"]]
        [:dd "The default: one set of names, latest figures."]
        [:dt [:code ":standardized"]]
-       [:dd "Also fills gaps by arithmetic, such as gross profit from revenue and cost."]
-       [:dt [:code ":compustat"]]
-       [:dd "Also adds edgarjure's own approximations of some Compustat items, computed from public filings."]]
+       [:dd "Also fills gaps by arithmetic, such as gross profit from revenue and cost."]]
+      [:p "A fourth view, " [:code ":compustat"] ", also adds edgarjure's own approximations of some widely "
+       "used items, computed from public filings. It is not Compustat data and no substitute for it."]
       [:p "Derived rows say so, and name what they were derived from."]
       (example "statements" "derived"))]
-    ["match-rates" "How close is the approximation?"
-     (list
-      [:p "That depends on the item. Revenue is within 1% of the value in a licensed Compustat extract in 87% "
-       "of company-years, operating income after depreciation in only 28%. The view is no substitute "
-       "for licensed data. "
-       [:a {:href (url "/guide/match-rates/")} "Match rates"]
-       " has all items and the method."])]
     ["industries" "Banks, insurers and REITs"
      (list
       [:p "These industries have line items of their own. edgarjure recognizes them by the "

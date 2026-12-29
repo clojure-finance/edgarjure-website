@@ -155,18 +155,6 @@ button { cursor: pointer; font: inherit; }
 .output.long { max-height: 24rem; overflow-y: auto; }
 .output.long thead th { background: var(--paper); position: sticky; top: 0; }
 
-/* Match rates: a bar beside each number */
-.rates { border-radius: 6px; border-top: 1px solid var(--rule); margin-bottom: 1rem; }
-.rates tbody th { border-top: 1px solid var(--rule); color: var(--ink-strong); white-space: normal; }
-.rates tbody th span { color: var(--muted); display: block; font-size: 0.85rem; font-weight: 400; }
-.rate { align-items: center; display: flex; gap: 0.6rem; }
-.rate .track { background: var(--code-bg); border-radius: 0 4px 4px 0; flex: none; height: 0.75rem; width: 8rem; }
-.rate .track span { background: var(--accent); border-radius: 0 4px 4px 0; display: block; height: 100%; }
-th button { background: none; border: 0; color: inherit; font-weight: inherit; padding: 0; }
-th button:hover { text-decoration: underline; }
-th[aria-sort="ascending"] button::after { content: " ↑"; }
-th[aria-sort="descending"] button::after { content: " ↓"; }
-
 /* The chart of the study */
 .chart { margin: 0 0 1.5rem; max-width: 38rem; }
 .chart figcaption { font-size: 0.95rem; margin-bottom: 0.75rem; }
@@ -520,7 +508,6 @@ main section { margin-top: 3.5rem; }
   .topbar .search, .search input { margin-left: 0; width: 100%; }
   .topbar .search { margin-top: 0.5rem; }
   .function dl div { grid-template-columns: 1fr; padding: 0.3rem 0; }
-  .rate .track { width: 4.5rem; }
   .asof pre { font-size: 0.75rem; }
   .filings button { flex-basis: 100%; }
 }

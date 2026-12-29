@@ -14,7 +14,7 @@
 
 (def topics
   "The files in `examples/`, without `.clj`."
-  ["start" "statements" "compustat" "point_in_time" "companies" "filings"
+  ["start" "statements" "point_in_time" "companies" "filings"
    "ownership" "downloads" "study"])
 
 (defn parse

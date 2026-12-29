@@ -33,7 +33,6 @@
 (e/income "AAPL" :view :as-reported)
 (e/income "AAPL" :view :normalized)
 (e/income "AAPL" :view :standardized)
-(e/income "AAPL" :view :compustat)
 
 ;;; derived
 (-> (e/cashflow "AAPL" :view :standardized)

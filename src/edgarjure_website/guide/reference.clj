@@ -64,7 +64,7 @@
      ["edgar.api/ratio-definitions" "What each ratio is made of."]
      ["edgar.api/concepts-for" "The XBRL names behind each line item of :income, :balance or :cash-flow."
       {"industry" ":standard, :bank, :insurance or :reit"}]
-     ["edgar.api/reclass-rules" "The rules of the :compustat view for :income or :balance, with their match rates."]
+     ["edgar.api/reclass-rules" "The rules of the :compustat view for :income or :balance."]
      ["edgar.api/unmapped-concepts" "XBRL names met in this session that belong to no line item."
       {"top" "Only this many, the most frequent first"}]
      ["edgar.api/save-unmapped-concepts!" "Write that list to a file."

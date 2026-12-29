@@ -3,7 +3,6 @@
   `guide/` hold the content; their order in `topics` is that of the site."
   (:require [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.guide.companies :as companies]
-            [edgarjure-website.guide.compustat :as compustat]
             [edgarjure-website.guide.downloads :as downloads]
             [edgarjure-website.guide.filings :as filings]
             [edgarjure-website.guide.ownership :as ownership]
@@ -17,7 +16,6 @@
 (def topics
   "The topics after \"Get started\". The home page lists them too."
   [statements/topic
-   compustat/topic
    point-in-time/topic
    companies/topic
    filings/topic

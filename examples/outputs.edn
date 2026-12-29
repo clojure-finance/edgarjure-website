@@ -261,57 +261,6 @@
       ["MSFT" "2026-06-30" "758,376,000,000" "133,749,000,000"]
       ["MSFT" "2025-06-30" "619,003,000,000" "101,832,000,000"]
       ["MSFT" "2024-06-30" "512,163,000,000" "88,136,000,000"]]}}},
-  "compustat"
-  {"rates"
-   {:code
-    "(-> (for [statement [:income :balance]\n          [item rate] (-> (e/reclass-rules statement) :validation :targets)]\n      (assoc rate :item item))\n    (ds/->dataset)\n    (ds/select-columns [:item :rate :n :no-value])\n    (ds/sort-by-column :rate >))",
-    :output
-    {:columns
-     [{:name ":item", :numeric? false}
-      {:name ":rate", :numeric? true}
-      {:name ":n", :numeric? true}
-      {:name ":no-value", :numeric? true}],
-     :rows
-     [["CEQ (Compustat)" "0.920" "5929" "252"]
-      ["TEQ (Compustat)" "0.910" "5967" "281"]
-      ["SEQ (Compustat)" "0.900" "5965" "279"]
-      ["RE (Compustat)" "0.880" "5716" "467"]
-      ["MIBN (Compustat)" "0.870" "2225" "289"]
-      ["Revenue (Compustat)" "0.870" "5907" "471"]
-      ["MIBT (Compustat)" "0.800" "2352" "300"]
-      ["XRD (Compustat)" "0.790" "3040" "471"]
-      ["DLTT (Compustat)" "0.770" "5450" "654"]
-      ["CHE (Compustat)" "0.730" "5948" "244"]
-      ["DLC (Compustat)" "0.700" "5088" "619"]
-      ["DP (Compustat)" "0.680" "5945" "303"]
-      ["MIB (Compustat)" "0.630" "491" "166"]
-      ["RECT (Compustat)" "0.610" "5845" "747"]
-      ["XOPR (Compustat)" "0.440" "5963" "584"]
-      ["PSTK (Compustat)" "0.430" "575" "263"]
-      ["COGS (Compustat)" "0.420" "5912" "742"]
-      ["XSGA (Compustat)" "0.350" "5584" "622"]
-      ["Gross Profit (Compustat)" "0.340" "5912" "819"]
-      ["OIBDP (Compustat)" "0.280" "5961" "837"]
-      ["OIADP (Compustat)" "0.280" "5963" "800"]
-      ["Special Items (Compustat)" "0.060" "4983" "1988"]]}},
-   "reliable"
-   {:code
-    "(-> (e/balance \"AAPL\" :view :compustat)\n    (ds/filter-column :match-rate #(or (nil? %) (>= % 0.8))))"},
-   "rows"
-   {:code
-    "(-> (e/balance \"AAPL\" :view :compustat)\n    (ds/filter-column :method #(= :reclassified %))\n    (ds/select-columns [:end :line-item :val :match-rate])\n    (ds/head 5))",
-    :output
-    {:columns
-     [{:name ":end", :numeric? false}
-      {:name ":line-item", :numeric? false}
-      {:name ":val", :numeric? true}
-      {:name ":match-rate", :numeric? true}],
-     :rows
-     [["2026-09-26" "CEQ (Compustat)" "112,093,000,000" "0.960"]
-      ["2026-09-26" "CHE (Compustat)" "56,722,000,000" "0.760"]
-      ["2026-09-26" "DLC (Compustat)" "14,157,000,000" "0.780"]
-      ["2026-09-26" "DLTT (Compustat)" "80,322,000,000" "0.890"]
-      ["2026-09-26" "RE (Compustat)" "7,278,000,000" "0.960"]]}}},
   "downloads"
   {"batch"
    {:code
@@ -630,7 +579,7 @@
     "(e/income \"AAPL\")\n(e/balance \"AAPL\")\n(e/cashflow \"AAPL\")"},
    "views"
    {:code
-    "(e/income \"AAPL\" :view :as-reported)\n(e/income \"AAPL\" :view :normalized)\n(e/income \"AAPL\" :view :standardized)\n(e/income \"AAPL\" :view :compustat)"},
+    "(e/income \"AAPL\" :view :as-reported)\n(e/income \"AAPL\" :view :normalized)\n(e/income \"AAPL\" :view :standardized)"},
    "wide"
    {:code
     "(-> (e/balance \"AAPL\" :shape :wide)\n    (ds/select-columns [:end \"Total Assets\" \"Total Liabilities\"\n                        \"Stockholders Equity\"])\n    (ds/head 3))",

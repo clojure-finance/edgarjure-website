@@ -138,30 +138,6 @@ if (search) {
   search.hidden = false;
 }
 
-// ---------- Tables that sort by a click on a header ----------
-
-for (const table of document.querySelectorAll("[data-sortable]")) {
-  const headers = [...table.tHead.rows[0].cells];
-  headers.forEach((th, column) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.append(...th.childNodes);
-    th.append(button);
-    button.addEventListener("click", () => {
-      const value = row => row.cells[column].dataset.value;
-      const numeric = !Number.isNaN(Number(value(table.tBodies[0].rows[0])));
-      const now = th.getAttribute("aria-sort");
-      const descending = now ? now === "ascending" : numeric;
-      const compare = (a, b) => numeric ? value(a) - value(b) : value(a).localeCompare(value(b));
-      const rows = [...table.tBodies[0].rows]
-        .sort((a, b) => descending ? compare(b, a) : compare(a, b));
-      table.tBodies[0].append(...rows);
-      headers.forEach(other => other.removeAttribute("aria-sort"));
-      th.setAttribute("aria-sort", descending ? "descending" : "ascending");
-    });
-  });
-}
-
 // ---------- The guide's sidebar: mark the section being read ----------
 
 const tocLinks = [...document.querySelectorAll(".contents a[href^='#']")];
