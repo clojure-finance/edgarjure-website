@@ -85,7 +85,7 @@
      ["edgar.api/filings-dataset" "The same as a dataset, with the options of e/filings."]
      ["edgar.api/filing" "The latest filing of a form."
       {"n" "How many filings to go back; 0 is the latest"}]
-     ["edgar.api/fund" "A mutual fund or ETF by ticker, series id or class id: its ids and share classes."]
+     ["edgar.api/fund" "A mutual fund or ETF by ticker, series id or class id: its ids and share classes. Nil for the few ETFs that are companies to the SEC, such as SPY; e/filings finds those."]
      ["edgar.api/fund-filings" "The filings of one fund. Its trust, which has the CIK, often files for many."]
      ["edgar.api/latest-effective-filing" "The latest filing of a form, or its amendment if that is newer."]
      ["edgar.api/filing-by-accession" "The filing with an accession number."]

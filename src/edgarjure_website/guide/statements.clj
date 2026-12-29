@@ -27,12 +27,13 @@
       (example "statements" "quarterly"))]
     ["ratios" "Ratios"
      (list
-      [:p "Fifteen ratios per fiscal year, from margins and returns to leverage."]
+      [:p "Fifteen ratios, from margins and returns to leverage, per fiscal year or per quarter."]
       (example "statements" "ratios")
-      [:p "Unlike the statements, ratios use the figures first reported in each year's own 10-K, "
+      [:p "Unlike the statements, the ratios of a fiscal year use the figures first reported in its own 10-K, "
        "not later restatements."]
       [:p "With " [:code ":form \"10-Q\""] " there is a row for every quarter, with income and cash flows "
-       "over the last twelve months."]
+       "over the last twelve months. The quarters between two fiscal year ends use the latest version of each figure; "
+       "for what was known on a day, add " [:code ":as-of"] "."]
       (example "statements" "ratios-quarterly")
       [:p "Without " [:code ":shape :wide"] ", each row also has the numerator and the denominator, "
        "so you can check a ratio against the filing. "

@@ -5,7 +5,7 @@
   {:slug "filings"
    :title "Filings and their text"
    :description "Find SEC filings and read them: full text, single sections such as Risk Factors, tables, executive pay and exhibits."
-   :summary "Filings as HTML or plain text, single sections such as Risk Factors, and tables as datasets."
+   :summary "Filings as HTML or plain text, single sections such as Risk Factors, tables as datasets, and executive pay."
    :lead "Find a filing, then take from it what you need: a section, a table, an exhibit or the whole text."
    :old-id "filings"
    :sections
@@ -41,7 +41,7 @@
       (example "filings" "pay")
       [:p "The other columns have the position, bonus, options and the remaining parts of the total. "
        "Every company lays out this table in its own way, so " [:code ":adds-up?"]
-       " says whether the parts sum to the total."])]
+       " says whether the parts sum to the total. Proxy statements have this table since 2007."])]
     ["exhibits" "Exhibits"
      (list
       [:p "Contracts, lists of subsidiaries and press releases are attached as exhibits."]
