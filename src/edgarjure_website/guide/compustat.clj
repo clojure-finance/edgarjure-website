@@ -1,4 +1,8 @@
 (ns edgarjure-website.guide.compustat
+  "Match rates of the `:compustat` view. Wording: name Compustat only where
+  the comparison needs it, never in a title or description (they become meta
+  tags; the tests check this), make no claims about how S&P Global works, and
+  do not present the view as a replacement."
   (:require [clojure.string :as str]
             [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.layout :refer [code example]]
@@ -58,17 +62,19 @@
         [:td.number {:data-value no-value} (format "%,d" no-value)]])]]])
 
 (def topic
-  {:slug "compustat"
-   :title "Accuracy against Compustat"
-   :description "How often edgarjure's Compustat view agrees with licensed Compustat data: match rates for 22 items, the weak ones included."
-   :summary "How often the Compustat view agrees with the licensed data, item by item, the weak ones included."
-   :lead (list "The view " [:code ":compustat"] " approximates Compustat's items from public filings. "
-               "This is how often it gets the same number.")
+  {:slug "match-rates"
+   :title "Match rates"
+   :description "How often values that edgarjure computes from public SEC filings agree with a licensed commercial dataset: rates for 22 items, the weak ones included."
+   :summary "How often values computed from public filings agree with a licensed commercial dataset, item by item."
+   :lead (list "The view " [:code ":compustat"] " is edgarjure's own approximation of some widely used items, "
+               "computed only from public SEC filings. This page says how far to trust it.")
    :sections
-   [["match-rates" "Match rates by item"
+   [["items" "Rates by item"
      (list
-      [:p "A value matches when it is within 1% of Compustat's. Equity and revenue are close. "
-       "Operating expenses and what is computed from them mostly are not."]
+      [:p "edgarjure is not affiliated with, sponsored or endorsed by S&P Global, the owner of Compustat®. "
+       "The view is not Compustat data and no substitute for it. This page has aggregate rates only."]
+      [:p "A value matches when it is within 1% of the one in a licensed Compustat extract. Equity and "
+       "revenue mostly match. Operating expenses and what is computed from them mostly do not."]
       rates-table
       [:p "A company-year for which edgarjure has no value counts as a miss. The library has these numbers too:"]
       (code (:code (snippets/snippet "compustat" "rates"))))]
@@ -76,20 +82,21 @@
      [:ul
       [:li "The sample is 484 randomly drawn US companies with assets of at least $1 billion, "
        "without financial companies and utilities, and periods that end from 2009 to 2026."]
-      [:li "Each annual value in a licensed Compustat extract is compared with the value first "
+      [:li "Each annual value in the extract is compared with the one edgarjure computes from what was first "
        "reported in a 10-K."]
       [:li "The rules were written with a part of these companies in view, so expect somewhat lower "
        "rates on others."]
       [:li "Measured on 27 December 2026. The "
        [:a {:href (str config/repo-url "#validation-against-compustat")} "README"]
        " has earlier samples and results on companies the rules had not seen."]]]
-    ["why" "Why some items are far off"
+    ["why" "Why some items differ"
      (list
-      [:p "Compustat's analysts read the notes to the financial statements and move expenses between "
-       "items by hand. They may, for example, take depreciation out of cost of goods sold. The structured data "
-       "edgarjure reads often lacks the split, so " [:code "COGS"] ", " [:code "XSGA"]
-       " and operating income differ."]
-      [:p "Do not use the weak items as a replacement for Compustat's. For margins and returns there are "
+      [:p "edgarjure applies fixed rules to the tagged figures in a filing. A commercial dataset has "
+       "definitions of its own and can draw on more than these tags, such as the notes. The difference shows "
+       "most where one expense can be classified in several ways, as in " [:code "COGS"] ", " [:code "XSGA"]
+       " and operating income."]
+      [:p "A difference does not mean that either value is wrong. If your work needs Compustat's values, "
+       "use Compustat. For margins and returns there are "
        [:a {:href (url "/guide/statements/#ratios")} "ratios"]
        ", which name each figure they are made of."])]
     ["in-your-data" "The rate beside each value"
@@ -98,7 +105,4 @@
        "the value, so it can differ from the rate of the item above."]
       (example "compustat" "rows")
       [:p "To keep the reliable ones, along with the rows that have no rate, such as those the company reported:"]
-      (example "compustat" "reliable")
-      [:p.small "Compustat is a registered trademark of S&P Global Inc. edgarjure is not affiliated with "
-       "or endorsed by S&P Global. The view is an approximation from public filings, not a "
-       "substitute for licensed data."])]]})
+      (example "compustat" "reliable"))]]})

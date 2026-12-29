@@ -42,7 +42,8 @@
     [:p "edgarjure is part of "
      [:a {:href "https://github.com/clojure-finance"} "clojure-finance"]
      ", open-source finance tools in Clojure. Apache License 2.0."]
-    [:p "Not affiliated with the U.S. Securities and Exchange Commission."]]])
+    [:p "Not affiliated with the U.S. Securities and Exchange Commission or S&P Global. "
+     "Compustat® is a registered trademark of S&P Global Inc. or its affiliates."]]])
 
 (def ^:private token
   "Comment, string, keyword, or the name behind an opening parenthesis."

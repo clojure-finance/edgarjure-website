@@ -109,3 +109,9 @@
     (is (str/includes? html (str "href=\"" (config/full-url path) "\" rel=\"canonical\"")) path)
     (is (str/includes? (site/sitemap) (str "<loc>" (config/full-url path) "</loc>")) path))
   (is (fs/regular-file? (fs/path site/assets-dir "img/preview.png"))))
+
+(deftest compustat-is-named-with-care
+  (doseq [[file html] @rendered
+          :let [[head body] (str/split html #"</head>" 2)]]
+    (is (not (re-find #"(?i)compustat|S&amp;P" head)) (str "trademark in the head of " file))
+    (is (str/includes? body "is a registered trademark of S&amp;P Global") file)))

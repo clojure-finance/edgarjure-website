@@ -46,19 +46,16 @@
        [:dt [:code ":standardized"]]
        [:dd "Also fills gaps by arithmetic, such as gross profit from revenue and cost."]
        [:dt [:code ":compustat"]]
-       [:dd "Also adds line items that approximate Compustat's definitions."]]
+       [:dd "Also adds edgarjure's own approximations of some Compustat items, computed from public filings."]]
       [:p "Derived rows say so, and name what they were derived from."]
       (example "statements" "derived"))]
-    ["compustat" "How close is the Compustat view?"
+    ["match-rates" "How close is the approximation?"
      (list
-      [:p "That depends on the item. Revenue matches the licensed data in 87% of company-years, "
-       "operating income after depreciation in only 28%, because Compustat's analysts reclassify "
-       "expenses by hand. "
-       [:a {:href (url "/guide/compustat/")} "Accuracy against Compustat"]
-       " has all items and the method."]
-      [:p.small "Compustat is a registered trademark of S&P Global Inc. edgarjure is not affiliated with "
-       "or endorsed by S&P Global. The view is an approximation from public filings, not a "
-       "substitute for licensed data."])]
+      [:p "That depends on the item. Revenue is within 1% of the value in a licensed Compustat extract in 87% "
+       "of company-years, operating income after depreciation in only 28%. The view is no substitute "
+       "for licensed data. "
+       [:a {:href (url "/guide/match-rates/")} "Match rates"]
+       " has all items and the method."])]
     ["industries" "Banks, insurers and REITs"
      (list
       [:p "These industries have line items of their own. edgarjure recognizes them by the "
