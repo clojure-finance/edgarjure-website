@@ -22,7 +22,7 @@
      "[{:ticker \"NOSUCH\",\n  :type :edgar.company/unknown-ticker,\n  :message \"Unknown ticker: NOSUCH\"}]"}},
    "frame"
    {:code
-    "(-> (e/frame \"Assets\" \"CY2023Q4I\")\n    (ds/sort-by-column :val >)\n    (ds/select-columns [:entityName :val])\n    (ds/head 5))",
+    "(-> (e/frame \"Assets\" \"CY2023Q4I\")\n    (ds/select-columns [:entityName :val])\n    (ds/head 5))",
     :output
     {:columns
      [{:name ":entityName", :numeric? false}

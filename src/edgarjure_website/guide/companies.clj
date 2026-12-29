@@ -20,7 +20,7 @@
       (example "companies" "failed"))]
     ["cross-sections" "Every filer at one date"
      (list
-      [:p "A frame has one concept for all companies that reported it. Here: total assets at the end of 2023."]
+      [:p "A frame has one concept for all companies that reported it. The largest come first. Here: total assets at the end of 2023."]
       (example "companies" "frame")
       [:p [:code "CY2023Q4I"] " is an instant, the end of that quarter. Leave out the "
        [:code "I"] " for a flow over the quarter, and write " [:code "CY2023"] " for one over the year."])]

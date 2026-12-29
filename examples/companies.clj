@@ -16,7 +16,6 @@
 
 ;;; frame
 (-> (e/frame "Assets" "CY2023Q4I")
-    (ds/sort-by-column :val >)
     (ds/select-columns [:entityName :val])
     (ds/head 5))
 

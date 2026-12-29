@@ -29,6 +29,8 @@
      (list
       [:p "Fifteen ratios per fiscal year, from margins and returns to leverage."]
       (example "statements" "ratios")
+      [:p "Unlike the statements, ratios use the figures first reported in each year's own 10-K, "
+       "not later restatements."]
       [:p "Without " [:code ":shape :wide"] ", each row also has the numerator and the denominator, "
        "so you can check a ratio against the filing. "
        [:code "(e/ratio-definitions)"] " says what each one is made of."])]
