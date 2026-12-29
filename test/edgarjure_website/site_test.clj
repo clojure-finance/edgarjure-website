@@ -3,6 +3,8 @@
             [clojure.string :as str]
             [clojure.test :refer [deftest is]]
             [edgarjure-website.config :as config]
+            [edgarjure-website.guide.reference :as reference]
+            [edgarjure-website.search :as search]
             [edgarjure-website.site :as site]
             [edgarjure-website.snippets :as snippets]))
 
@@ -81,5 +83,29 @@
   (let [sources (str/join (map slurp (map str (fs/glob "src" "**.clj"))))]
     (doseq [topic snippets/topics
             {:keys [id]} (:snippets (snippets/read-topic topic))]
-      (is (str/includes? sources (str "example \"" topic "\" \"" id "\""))
+      ;; A plain boolean, or a failure prints all sources
+      (is (true? (boolean (some #(str/includes? sources (str % " \"" topic "\" \"" id "\""))
+                                ["example" "snippet"])))
           (str topic "/" id " is on no page")))))
+
+(deftest reference-is-complete
+  (let [api (:api @snippets/recorded)
+        shown (map :qualified reference/functions)]
+    (is (= (set (keys api)) (into (set shown) (keys reference/aliases)))
+        "functions of the library and of the reference page")
+    (is (apply distinct? (map :id reference/functions)))
+    (doseq [{:keys [qualified options]} reference/functions
+            {:keys [name text]} options]
+      (is (seq text) (str qualified " :" name " has no description")))))
+
+(deftest search-leads-somewhere
+  (doseq [{:keys [title url text]} (search/entries)]
+    (is (seq text) title)
+    (is (nil? (broken "index.html" url)) url)))
+
+(deftest pages-have-full-addresses
+  (doseq [[path _] (dissoc (site/pages) "/404.html")
+          :let [html (@rendered (site/page-file path))]]
+    (is (str/includes? html (str "href=\"" (config/full-url path) "\" rel=\"canonical\"")) path)
+    (is (str/includes? (site/sitemap) (str "<loc>" (config/full-url path) "</loc>")) path))
+  (is (fs/regular-file? (fs/path site/assets-dir "img/preview.png"))))

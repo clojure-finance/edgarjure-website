@@ -11,6 +11,7 @@ bb serve   # preview at http://localhost:3000/edgarjure-website/
 bb test    # pages render, internal links resolve, recorded outputs fit the examples
 bb build   # write the site to public/edgarjure-website/
 bb record  # run the examples and record their outputs
+bb og-image  # redraw the picture for link previews (needs Chrome)
 ```
 
 `bb serve` shows the built files and rebuilds them when something in `src/`, `examples/`, `resources/`, `bb.edn` or `deps.edn` has changed, so refresh the browser to see an edit. If the build fails, the browser shows the error. For another port: `bb serve 3001`.
@@ -29,12 +30,14 @@ bb record  # run the examples and record their outputs
   - `as_of.clj`: the interactive demo of `:as-of` (its data and text)
   - `guide.clj`: the frame of the guide (sidebar, previous and next) and the order of its topics
   - `guide/`: the content, one namespace per topic
+  - `search.clj`: the index behind the search box, written to `search.json`
+  - `og_image.clj`: draws `img/preview.png`, the picture for link previews
   - `snippets.clj`: reads the examples and their outputs
-  - `site.clj`: the map of pages, and the build
+  - `site.clj`: the map of pages, the sitemap, and the build
   - `serve.clj`: the preview
 - `resources/public/`: files copied to the site as they are
   - `css/site.css`: all styles, plain CSS; colours are variables at the top and follow the system's light or dark setting
-  - `js/site.js`: copy buttons, the marker in the guide's sidebar and the demo; the pages work without it
+  - `js/site.js`: copy buttons, search, sortable tables, the guide's sidebar and the demo; the pages work without it
   - `img/`: images
 - `test/`: the site's tests
 
@@ -50,6 +53,10 @@ Build internal addresses with `config/url`: it adds the base path, and `bb test`
 
 Write a namespace in `guide/` with a `topic` map like its siblings, and add it to `topics` in `guide.clj`. The sidebar, the previous and next links and the home page's list follow from that.
 
+### The Function Reference
+
+`guide/reference.clj` describes every function and option in words; the names, arguments and defaults come from the library, as recorded by `bb record`. `bb test` fails when a function or an option has no description, so a new one in a release cannot be forgotten.
+
 ### Code Examples
 
 Each file in `examples/` holds the snippets of one topic. A line `;;; id` begins a snippet, and `(layout/example "statements" "ratios")` shows it with its recorded output: a dataset as a table, anything else as text. After the id, `:no-output` hides the result and `:not-run` only shows the code. A new file also goes into `topics` in `snippets.clj`.
@@ -60,7 +67,7 @@ After a change, run `bb record` and commit `outputs.edn`; `bb test` fails while 
 
 ### On an edgarjure Release
 
-Set the version in `deps.edn`, run `bb record` and read the diff of `examples/outputs.edn`: the text around an example may have to follow. Do the same after Apple's new 10-K each autumn. The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
+Set the version in `deps.edn`, run `bb record` and read the diff of `examples/outputs.edn`: the text around an example may have to follow, above all in `guide/study.clj`, on the home page and in `guide/compustat.clj`, which quote results. Do the same after Apple's new 10-K each autumn. The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
 
 ## Deploying
 

@@ -27,7 +27,14 @@
                    (assoc :aria-current (if (= (url path) href) "page" "true")))
               label
               (when-not (str/starts-with? href "/")
-                [:span.arrow {:aria-hidden "true"} "↗"])]])]]]])
+                [:span.arrow {:aria-hidden "true"} "↗"])]])]]
+    ;; Shown by the script, which it needs
+    [:div.search {:hidden true :role "search" :data-index (url "/search.json")}
+     [:input {:type "search" :placeholder "Search" :aria-label "Search the guide"
+              :autocomplete "off" :spellcheck "false"}]
+     [:div.results {:hidden true}
+      [:p {:role "status"}]
+      [:ul]]]]])
 
 (def ^:private footer
   [:footer.footer
@@ -77,7 +84,7 @@
     [:div.example
      (code snippet-code)
      (when output
-       [:div.output {:tabindex 0 :role "group" :aria-label "Output"}
+       [:div.output {:class (when (< 12 (count (:rows output))) "long") :tabindex 0 :role "group" :aria-label "Output"}
         (if (:text output)
           [:pre [:code (highlight (:text output))]]
           (output-table output))])]))
@@ -101,7 +108,15 @@
               ;; For link previews
               [:meta {:property "og:title" :content title}]
               [:meta {:property "og:description" :content description}]
-              [:meta {:property "og:type" :content "website"}]))
+              [:meta {:property "og:type" :content "website"}]
+              [:meta {:property "og:url" :content (config/full-url path)}]
+              [:meta {:property "og:image" :content (config/full-url "/img/preview.png")}]
+              [:meta {:property "og:image:width" :content "1200"}]
+              [:meta {:property "og:image:height" :content "630"}]
+              [:meta {:property "og:image:alt"
+                      :content "edgarjure: SEC filings and financials, as Clojure data"}]
+              [:meta {:name "twitter:card" :content "summary_large_image"}]
+              [:link {:rel "canonical" :href (config/full-url path)}]))
       [:link {:rel "icon" :type "image/svg+xml" :href (url "/img/favicon.svg")}]
       [:link {:rel "stylesheet" :href (url "/css/site.css")}]
       [:script {:src (url "/js/site.js") :defer true}]]

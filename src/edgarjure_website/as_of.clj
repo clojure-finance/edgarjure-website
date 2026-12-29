@@ -16,7 +16,7 @@
    ["2010-10-27" "27 Oct 2010" "10-K"
     "The 2010 annual report adds a new year."]])
 
-(def ^:private years
+(def years
   "Net income in billions of dollars by fiscal year, with the filing date
   each value is known from. From `(e/income \"AAPL\" :as-of …)`."
   [["2007" [["2009-10-27" 3.496] ["2010-01-25" 3.495]]]

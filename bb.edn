@@ -19,6 +19,11 @@
   {:doc "Run the code examples with the released edgarjure and record their outputs (needs the Clojure CLI)"
    :task (clojure "-M:record")}
 
+  og-image
+  {:doc "Draw the picture for link previews (needs Chrome; CHROME sets the command)"
+   :requires ([edgarjure-website.og-image :as og-image])
+   :task (og-image/draw!)}
+
   test
   {:doc "Check that pages render and internal links resolve"
    :requires ([clojure.test :as t]

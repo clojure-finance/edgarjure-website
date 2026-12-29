@@ -3,6 +3,7 @@
   (:require [edgarjure-website.as-of :as as-of]
             [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.guide :as guide]
+            [edgarjure-website.guide.study :as study]
             [edgarjure-website.layout :as layout]))
 
 (defn page []
@@ -25,7 +26,7 @@
      [:section.split
       [:div
        [:h2 "Install"]
-       [:p "One line in " [:code "deps.edn"] ". Needs Clojure 1.12 and Java 21 or newer."]]
+       [:p "One entry in " [:code "deps.edn"] ". Needs Clojure 1.12 and Java 21 or newer."]]
       (layout/code config/install)]
      [:section.split
       [:div
@@ -35,6 +36,14 @@
       [:div
        (layout/example "start" "setup")
        (layout/example "start" "net-income")]]
+     [:section.split
+      [:div
+       [:h2 "From question to result"]
+       [:p "Do companies with high margins keep them? Partly: the order of the groups holds after ten "
+        "years, but Intel fell to a loss and Nvidia rose to 60%."]
+       [:p "The sample is from 2015 and includes companies that have disappeared since, and each margin is the one known at the time."]
+       [:p [:a {:href (url (guide/path study/topic))} "See the whole study"]]]
+      study/chart]
      [:section
       [:h2 "What it does"]
       [:ul.features

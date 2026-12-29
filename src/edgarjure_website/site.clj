@@ -5,7 +5,8 @@
             [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.guide :as guide]
             [edgarjure-website.home :as home]
-            [edgarjure-website.layout :as layout]))
+            [edgarjure-website.layout :as layout]
+            [edgarjure-website.search :as search]))
 
 (def assets-dir "resources/public")
 
@@ -40,18 +41,29 @@
   (cond-> (subs path 1)
     (str/ends-with? path "/") (str "index.html")))
 
+(defn sitemap
+  "The addresses of all pages, for search engines."
+  []
+  (str "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+       "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+       (str/join (for [path (sort (keys (dissoc (pages) "/404.html")))]
+                   (str "  <url><loc>" (config/full-url path) "</loc></url>\n")))
+       "</urlset>\n"))
+
 (defn build!
-  "Writes all pages and the files in `resources/public/` to `target-dir`,
-  replacing what was there."
+  "Writes all pages, the search index, the sitemap and the files in
+  `resources/public/` to `target-dir`, replacing what was there."
   []
   ;; Render first, so a page that throws leaves the last build in place.
   (let [rendered (into {} (for [[path page] (pages)]
-                            [(page-file path) (page)]))]
+                            [(page-file path) (page)]))
+        generated {"search.json" (search/index)
+                   "sitemap.xml" (sitemap)}]
     (fs/delete-tree target-dir)
     (fs/create-dirs target-dir)
     (fs/copy-tree assets-dir target-dir)
-    (doseq [[file html] rendered
+    (doseq [[file content] (merge rendered generated)
             :let [target (fs/path target-dir file)]]
       (fs/create-dirs (fs/parent target))
-      (spit (fs/file target) html))
+      (spit (fs/file target) content))
     (println "Built" (count rendered) "pages in" target-dir)))

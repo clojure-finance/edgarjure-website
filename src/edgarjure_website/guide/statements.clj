@@ -1,5 +1,5 @@
 (ns edgarjure-website.guide.statements
-  (:require [edgarjure-website.config :as config :refer [url]]
+  (:require [edgarjure-website.config :refer [url]]
             [edgarjure-website.layout :refer [example]]))
 
 (def topic
@@ -51,14 +51,10 @@
       (example "statements" "derived"))]
     ["compustat" "How close is the Compustat view?"
      (list
-      [:p "That depends on the item. The rates below are the share of values within 1% of a "
-       "licensed Compustat sample: 484 US companies outside finance and utilities, with "
-       "assets of at least $1 billion."]
-      (example "statements" "match-rates")
-      [:p "Revenue is close. Operating income after depreciation (OIADP) mostly is not, because "
-       "Compustat's analysts reclassify expenses by hand. A row the view adds has the match rate "
-       "of its rule, where one was measured, in the column " [:code ":match-rate"] ". The "
-       [:a {:href (str config/repo-url "#validation-against-compustat")} "README"]
+      [:p "That depends on the item. Revenue matches the licensed data in 87% of company-years, "
+       "operating income after depreciation in only 28%, because Compustat's analysts reclassify "
+       "expenses by hand. "
+       [:a {:href (url "/guide/compustat/")} "Accuracy against Compustat"]
        " has all items and the method."]
       [:p.small "Compustat is a registered trademark of S&P Global Inc. edgarjure is not affiliated with "
        "or endorsed by S&P Global. The view is an approximation from public filings, not a "

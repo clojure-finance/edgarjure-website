@@ -14,8 +14,8 @@
 
 (def topics
   "The files in `examples/`, without `.clj`."
-  ["start" "statements" "point_in_time" "companies" "filings" "ownership"
-   "downloads"])
+  ["start" "statements" "compustat" "point_in_time" "companies" "filings"
+   "ownership" "downloads" "study"])
 
 (defn parse
   "The snippets in `text`: `:preamble` and `:snippets`, a vector of maps
@@ -39,8 +39,8 @@
                     [[topic (:id snippet)] snippet]))))
 
 (def recorded
-  "What `bb record` wrote: `:version`, `:date`, and `:outputs` by topic and
-  id."
+  "What `bb record` wrote: `:version`, `:date`, `:outputs` by topic and id,
+  and `:api`, the library's functions with their arguments."
   (delay (edn/read-string (slurp outputs-file))))
 
 (defn snippet

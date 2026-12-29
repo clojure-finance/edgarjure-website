@@ -5,6 +5,8 @@
             [clojure.java.io :as io]
             [clojure.string :as str]
             [edgar.api :as e]
+            [edgar.download]
+            [edgar.extract]
             [edgarjure-website.config :as config]
             [edgarjure-website.snippets :as snippets]
             [tech.v3.dataset :as ds]))
@@ -68,6 +70,26 @@
                   (throw (ex-info (str topic "/" id ": " (ex-message (or (ex-cause t) t)))
                                   {} t)))))))))
 
+(defn- signature
+  "The arguments of a function: names, and options with their defaults."
+  [v]
+  (let [[arguments] (:arglists (meta v))
+        [required [_ {:keys [keys or]}]] (split-with #(not= '& %) arguments)]
+    {:arguments (mapv str required)
+     :options (vec (for [option keys]
+                     (cond-> {:name (str option)}
+                       (contains? or option) (assoc :default (pr-str (get or option))))))}))
+
+(defn- api
+  "The functions that the site's reference describes, by qualified name."
+  []
+  (into (sorted-map)
+        (for [v (concat (vals (ns-publics 'edgar.api))
+                        (vals (ns-publics 'edgar.download))
+                        [#'edgar.extract/batch-extract!])
+              :when (:arglists (meta v))]
+          [(str (symbol v)) (signature v)])))
+
 (defn- delete-downloads!
   "Removes what the download snippets wrote last time: they would skip it,
   and record other results."
@@ -88,6 +110,7 @@
                (with-out-str
                  (pprint/pprint {:version config/version
                                  :date (str (java.time.LocalDate/now))
+                                 :api (api)
                                  :outputs outputs}))))
     (println "Recorded" (count (mapcat val outputs)) "snippets in" snippets/outputs-file))
   (shutdown-agents))

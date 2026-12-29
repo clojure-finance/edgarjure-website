@@ -41,12 +41,6 @@
     (ds/select-columns [:end :line-item :val :method :derived-from])
     (ds/head 2))
 
-;;; match-rates
-(-> (e/reclass-rules :income)
-    (get-in [:validation :targets])
-    (select-keys ["Revenue (Compustat)" "COGS (Compustat)"
-                  "OIADP (Compustat)"]))
-
 ;;; bank
 (-> (e/income "JPM" :shape :wide)
     (ds/select-columns [:end "Net Interest Income"

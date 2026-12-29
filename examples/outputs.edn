@@ -1,6 +1,215 @@
 ;; Written by `bb record`. Do not edit.
 {:version "0.5.14",
  :date "2026-12-29",
+ :api
+ {"edgar.api/balance"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form", :default "\"10-K\""}
+    {:name "shape", :default ":long"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "concepts"}]},
+  "edgar.api/balance-sheet"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form"}
+    {:name "shape"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "concepts"}]},
+  "edgar.api/cash-flow"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form"}
+    {:name "shape"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "concepts"}]},
+  "edgar.api/cashflow"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form", :default "\"10-K\""}
+    {:name "shape", :default ":long"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "concepts"}]},
+  "edgar.api/cik" {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/clear-disk-cache!" {:arguments [], :options []},
+  "edgar.api/clear-unmapped-concepts!" {:arguments [], :options []},
+  "edgar.api/company" {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/company-metadata"
+  {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/company-name" {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/concepts" {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/concepts-for"
+  {:arguments ["statement"],
+   :options [{:name "industry", :default ":standard"}]},
+  "edgar.api/daily-filings"
+  {:arguments ["date"], :options [{:name "form"} {:name "filter-fn"}]},
+  "edgar.api/disable-disk-cache!" {:arguments [], :options []},
+  "edgar.api/disable-fsds!" {:arguments [], :options []},
+  "edgar.api/disk-cache-stats" {:arguments [], :options []},
+  "edgar.api/doc-url"
+  {:arguments ["filing-map" "doc-name"], :options []},
+  "edgar.api/enable-disk-cache!" {:arguments [], :options []},
+  "edgar.api/enable-fsds!" {:arguments [], :options []},
+  "edgar.api/exhibit"
+  {:arguments ["filing-map" "exhibit-type"], :options []},
+  "edgar.api/exhibits" {:arguments ["filing-map"], :options []},
+  "edgar.api/facts"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "concept"}
+    {:name "form"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "limit"}]},
+  "edgar.api/filing"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form", :default "\"10-K\""}
+    {:name "n", :default "0"}
+    {:name "include-amends?", :default "false"}]},
+  "edgar.api/filing-by-accession"
+  {:arguments ["accession-number"], :options []},
+  "edgar.api/filing-document"
+  {:arguments ["filing-map" "doc-name"], :options []},
+  "edgar.api/filing-index" {:arguments ["filing-map"], :options []},
+  "edgar.api/filings"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "limit"}
+    {:name "include-amends?", :default "false"}]},
+  "edgar.api/filings-dataset"
+  {:arguments ["ticker-or-cik"], :options []},
+  "edgar.api/financials"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form", :default "\"10-K\""}
+    {:name "shape", :default ":long"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "industry"}]},
+  "edgar.api/frame"
+  {:arguments ["concept" "period"],
+   :options
+   [{:name "taxonomy", :default "\"us-gaap\""}
+    {:name "unit", :default "\"USD\""}]},
+  "edgar.api/html" {:arguments ["filing-map"], :options []},
+  "edgar.api/income"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form", :default "\"10-K\""}
+    {:name "shape", :default ":long"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "industry"}
+    {:name "concepts"}]},
+  "edgar.api/income-statement"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "form"}
+    {:name "shape"}
+    {:name "as-of"}
+    {:name "view"}
+    {:name "industry"}
+    {:name "concepts"}]},
+  "edgar.api/init!" {:arguments ["name-and-email"], :options []},
+  "edgar.api/item"
+  {:arguments ["filing-map" "item-id"],
+   :options
+   [{:name "remove-tables?", :default "false"}
+    {:name "exhibit-13?", :default "false"}]},
+  "edgar.api/items"
+  {:arguments ["filing-map"],
+   :options
+   [{:name "only"}
+    {:name "remove-tables?", :default "false"}
+    {:name "exhibit-13?", :default "false"}]},
+  "edgar.api/latest-effective-filing"
+  {:arguments ["ticker-or-cik"],
+   :options [{:name "form", :default "\"10-K\""}]},
+  "edgar.api/obj" {:arguments ["filing-map"], :options []},
+  "edgar.api/panel"
+  {:arguments ["tickers"],
+   :options
+   [{:name "concept"}
+    {:name "form", :default "\"10-K\""}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "as-of"}]},
+  "edgar.api/pivot" {:arguments ["ds"], :options []},
+  "edgar.api/quarterly-index"
+  {:arguments ["year" "quarter"], :options [{:name "form"}]},
+  "edgar.api/ratio-definitions" {:arguments [], :options []},
+  "edgar.api/ratios"
+  {:arguments ["ticker-or-cik"],
+   :options
+   [{:name "shape", :default ":long"}
+    {:name "as-of"}
+    {:name "industry"}]},
+  "edgar.api/reclass-rules" {:arguments ["statement"], :options []},
+  "edgar.api/save!" {:arguments ["filing-map" "dir"], :options []},
+  "edgar.api/save-all!" {:arguments ["filing-map" "dir"], :options []},
+  "edgar.api/save-unmapped-concepts!"
+  {:arguments [], :options [{:name "path"}]},
+  "edgar.api/search"
+  {:arguments ["query"], :options [{:name "limit", :default "10"}]},
+  "edgar.api/search-companies"
+  {:arguments ["query"], :options [{:name "limit"}]},
+  "edgar.api/search-filings"
+  {:arguments ["query"],
+   :options
+   [{:name "forms"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "limit", :default "10"}]},
+  "edgar.api/tables"
+  {:arguments ["filing-map"],
+   :options
+   [{:name "n"}
+    {:name "min-rows", :default "2"}
+    {:name "min-cols", :default "2"}]},
+  "edgar.api/text" {:arguments ["filing-map"], :options []},
+  "edgar.api/ticker" {:arguments ["cik"], :options []},
+  "edgar.api/unmapped-concepts"
+  {:arguments [], :options [{:name "top"}]},
+  "edgar.api/xbrl-docs" {:arguments ["filing-map"], :options []},
+  "edgar.download/download-batch!"
+  {:arguments ["tickers" "dir"],
+   :options
+   [{:name "form"}
+    {:name "limit"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "parallelism", :default "4"}
+    {:name "download-all?", :default "false"}
+    {:name "skip-existing?", :default "false"}]},
+  "edgar.download/download-filings!"
+  {:arguments ["ticker-or-cik" "dir"],
+   :options
+   [{:name "form"}
+    {:name "limit"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "download-all?", :default "false"}
+    {:name "skip-existing?", :default "false"}]},
+  "edgar.download/download-index!"
+  {:arguments ["start-year" "end-year" "dir"],
+   :options
+   [{:name "type", :default "\"company\""}
+    {:name "quarters", :default "[1 2 3 4]"}]},
+  "edgar.extract/batch-extract!"
+  {:arguments ["filing-seq" "output-dir"],
+   :options
+   [{:name "items"}
+    {:name "remove-tables?", :default "false"}
+    {:name "exhibit-13?", :default "false"}
+    {:name "skip-existing?", :default "true"}]}},
  :outputs
  {"companies"
   {"concepts"
@@ -52,6 +261,57 @@
       ["MSFT" "2026-06-30" "758,376,000,000" "133,749,000,000"]
       ["MSFT" "2025-06-30" "619,003,000,000" "101,832,000,000"]
       ["MSFT" "2024-06-30" "512,163,000,000" "88,136,000,000"]]}}},
+  "compustat"
+  {"rates"
+   {:code
+    "(-> (for [statement [:income :balance]\n          [item rate] (-> (e/reclass-rules statement) :validation :targets)]\n      (assoc rate :item item))\n    (ds/->dataset)\n    (ds/select-columns [:item :rate :n :no-value])\n    (ds/sort-by-column :rate >))",
+    :output
+    {:columns
+     [{:name ":item", :numeric? false}
+      {:name ":rate", :numeric? true}
+      {:name ":n", :numeric? true}
+      {:name ":no-value", :numeric? true}],
+     :rows
+     [["CEQ (Compustat)" "0.920" "5929" "252"]
+      ["TEQ (Compustat)" "0.910" "5967" "281"]
+      ["SEQ (Compustat)" "0.900" "5965" "279"]
+      ["RE (Compustat)" "0.880" "5716" "467"]
+      ["MIBN (Compustat)" "0.870" "2225" "289"]
+      ["Revenue (Compustat)" "0.870" "5907" "471"]
+      ["MIBT (Compustat)" "0.800" "2352" "300"]
+      ["XRD (Compustat)" "0.790" "3040" "471"]
+      ["DLTT (Compustat)" "0.770" "5450" "654"]
+      ["CHE (Compustat)" "0.730" "5948" "244"]
+      ["DLC (Compustat)" "0.700" "5088" "619"]
+      ["DP (Compustat)" "0.680" "5945" "303"]
+      ["MIB (Compustat)" "0.630" "491" "166"]
+      ["RECT (Compustat)" "0.610" "5845" "747"]
+      ["XOPR (Compustat)" "0.440" "5963" "584"]
+      ["PSTK (Compustat)" "0.430" "575" "263"]
+      ["COGS (Compustat)" "0.420" "5912" "742"]
+      ["XSGA (Compustat)" "0.350" "5584" "622"]
+      ["Gross Profit (Compustat)" "0.340" "5912" "819"]
+      ["OIBDP (Compustat)" "0.280" "5961" "837"]
+      ["OIADP (Compustat)" "0.280" "5963" "800"]
+      ["Special Items (Compustat)" "0.060" "4983" "1988"]]}},
+   "reliable"
+   {:code
+    "(-> (e/balance \"AAPL\" :view :compustat)\n    (ds/filter-column :match-rate #(or (nil? %) (>= % 0.8))))"},
+   "rows"
+   {:code
+    "(-> (e/balance \"AAPL\" :view :compustat)\n    (ds/filter-column :method #(= :reclassified %))\n    (ds/select-columns [:end :line-item :val :match-rate])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":line-item", :numeric? false}
+      {:name ":val", :numeric? true}
+      {:name ":match-rate", :numeric? true}],
+     :rows
+     [["2026-09-26" "CEQ (Compustat)" "112,093,000,000" "0.960"]
+      ["2026-09-26" "CHE (Compustat)" "56,722,000,000" "0.760"]
+      ["2026-09-26" "DLC (Compustat)" "14,157,000,000" "0.780"]
+      ["2026-09-26" "DLTT (Compustat)" "80,322,000,000" "0.890"]
+      ["2026-09-26" "RE (Compustat)" "7,278,000,000" "0.960"]]}}},
   "downloads"
   {"batch"
    {:code
@@ -316,12 +576,6 @@
        "36,305,000,000"
        "10-K"
        "2026-11-03"]]}},
-   "match-rates"
-   {:code
-    "(-> (e/reclass-rules :income)\n    (get-in [:validation :targets])\n    (select-keys [\"Revenue (Compustat)\" \"COGS (Compustat)\"\n                  \"OIADP (Compustat)\"]))",
-    :output
-    {:text
-     "{\"Revenue (Compustat)\" {:rate 0.87, :n 5907, :no-value 471},\n \"COGS (Compustat)\" {:rate 0.42, :n 5912, :no-value 742},\n \"OIADP (Compustat)\" {:rate 0.28, :n 5963, :no-value 800}}"}},
    "quarterly"
    {:code
     "(-> (e/income \"AAPL\" :form \"10-Q\")\n    (ds/filter-column :line-item #(= \"Revenue\" %))\n    (ds/select-columns [:end :duration-months :val :val-q :val-ltm])\n    (ds/head 5))",
@@ -398,4 +652,84 @@
       ["2024-09-28"
        "364,980,000,000"
        "308,030,000,000"
-       "56,950,000,000"]]}}}}}
+       "56,950,000,000"]]}}},
+  "study"
+  {"correlation"
+   {:code "(dfn/spearmans-correlation (both :then) (both :now))",
+    :output {:text "0.41106719367588934"}},
+   "gone"
+   {:code
+    "(->> (ds/rows margins)\n     (remove :now)\n     (mapv :company))",
+    :output
+    {:text
+     "[\"Avago Technologies LTD\"\n \"SHIRE PLC\"\n \"JUNIPER NETWORKS, INC.\"\n \"SCHLUMBERGER LIMITED/NV\"\n \"VMWARE LLC\"\n \"EMC CORP\"\n \"DEERE & CO\"\n \"ALLERGAN PLC\"\n \"YAHOO INC\"]"}},
+   "margin"
+   {:code
+    "(defn margin-on\n  \"The latest operating margin known on a date, or nil if there is\n  none for a fiscal year that ended after `oldest`.\"\n  [cik date oldest]\n  (->> (ds/rows (e/ratios cik :as-of date))\n       (filter #(and (= \"Operating Margin\" (:ratio %))\n                     (pos? (compare (str (:end %)) oldest))))\n       first\n       :val))"},
+   "margins"
+   {:code
+    "(def margins\n  (-> (pmap (fn [{:keys [cik entityName]}]\n              {:company entityName\n               :then (margin-on cik \"2016-06-30\" \"2014-12-31\")\n               :now (margin-on cik \"2026-06-30\" \"2024-12-31\")})\n            (ds/rows sample))\n      (ds/->dataset)\n      (ds/drop-missing :then)\n      (ds/sort-by-column :then >)))\n\nmargins",
+    :output
+    {:columns
+     [{:name ":company", :numeric? false}
+      {:name ":then", :numeric? true}
+      {:name ":now", :numeric? true}],
+     :rows
+     [["GILEAD SCIENCES, INC." "0.680" "0.340"]
+      ["Meta Platforms, Inc." "0.347" "0.414"]
+      ["Oracle Corporation" "0.340" "0.306"]
+      ["TEXAS INSTRUMENTS INCORPORATED" "0.329" "0.341"]
+      ["REGENERON PHARMACEUTICALS, INC." "0.305" "0.249"]
+      ["Apple Inc." "0.305" "0.320"]
+      ["ALPHABET INC." "0.258" "0.320"]
+      ["INTEL CORP" "0.253" "-0.042"]
+      ["Avago Technologies LTD" "0.239" ""]
+      ["3M COMPANY" "0.229" "0.186"]
+      ["QUALCOMM INC/DE" "0.228" "0.279"]
+      ["SHIRE PLC" "0.221" ""]
+      ["CISCO SYSTEMS, INC." "0.219" "0.208"]
+      ["MICROSOFT CORPORATION" "0.194" "0.456"]
+      ["JUNIPER NETWORKS, INC." "0.188" ""]
+      ["Micron Technology, Inc." "0.185" "0.261"]
+      ["SCHLUMBERGER LIMITED/NV" "0.184" ""]
+      ["VMWARE LLC" "0.182" ""]
+      ["APPLIED MATERIALS INC /DE" "0.175" "0.292"]
+      ["PROCTER & GAMBLE CO" "0.155" "0.243"]
+      ["Seagate Technology Holdings plc" "0.150" "0.208"]
+      ["NVIDIA CORP" "0.149" "0.604"]
+      ["RTX CORPORATION" "0.130" "0.105"]
+      ["EMC CORP" "0.115" ""]
+      ["DEERE & CO" "0.109" ""]
+      ["BOEING CO" "0.077" "0.048"]
+      ["CATERPILLAR INC" "0.069" "0.165"]
+      ["HP INC." "0.053" "0.057"]
+      ["HEWLETT PACKARD ENTERPRISE COMPANY" "0.029" "-0.013"]
+      ["ALLERGAN PLC" "-0.200" ""]
+      ["VERTEX PHARMACEUTICALS INC / MA" "-0.452" "0.348"]
+      ["YAHOO INC" "-0.956" ""]]}},
+   "sample"
+   {:code
+    "(def sample\n  (-> (e/frame \"ResearchAndDevelopmentExpense\" \"CY2015\")\n      (ds/head 50)))\n\n(-> sample\n    (ds/select-columns [:entityName :val])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":entityName", :numeric? false}
+      {:name ":val", :numeric? true}],
+     :rows
+     [["ALPHABET INC." "12,282,000,000"]
+      ["INTEL CORP" "12,128,000,000"]
+      ["MICROSOFT CORPORATION" "12,046,000,000"]
+      ["Apple Inc." "8,067,000,000"]
+      ["Merck & Co., Inc." "6,704,000,000"]]}},
+   "thirds"
+   {:code
+    "(require '[tech.v3.datatype.functional :as dfn])\n\n(def both (ds/drop-missing margins :now))\n\n(ds/->dataset\n (for [[group rows] (map vector [\"highest\" \"middle\" \"lowest\"]\n                         (partition-all (Math/ceilDiv (ds/row-count both) 3)\n                                        (ds/rows both)))]\n   {:margin-in-2016 group\n    :companies (count rows)\n    :median-then (dfn/median (map :then rows))\n    :median-now (dfn/median (map :now rows))}))",
+    :output
+    {:columns
+     [{:name ":margin-in-2016", :numeric? false}
+      {:name ":companies", :numeric? true}
+      {:name ":median-then", :numeric? true}
+      {:name ":median-now", :numeric? true}],
+     :rows
+     [["highest" "8" "0.329" "0.320"]
+      ["middle" "8" "0.194" "0.261"]
+      ["lowest" "7" "0.069" "0.105"]]}}}}}

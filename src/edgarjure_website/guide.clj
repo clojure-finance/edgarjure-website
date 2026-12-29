@@ -3,22 +3,28 @@
   `guide/` hold the content; their order in `topics` is that of the site."
   (:require [edgarjure-website.config :as config :refer [url]]
             [edgarjure-website.guide.companies :as companies]
+            [edgarjure-website.guide.compustat :as compustat]
             [edgarjure-website.guide.downloads :as downloads]
             [edgarjure-website.guide.filings :as filings]
             [edgarjure-website.guide.ownership :as ownership]
             [edgarjure-website.guide.point-in-time :as point-in-time]
+            [edgarjure-website.guide.reference :as reference]
             [edgarjure-website.guide.start :as start]
             [edgarjure-website.guide.statements :as statements]
+            [edgarjure-website.guide.study :as study]
             [edgarjure-website.layout :as layout]))
 
 (def topics
   "The topics after \"Get started\". The home page lists them too."
   [statements/topic
+   compustat/topic
    point-in-time/topic
    companies/topic
    filings/topic
    ownership/topic
-   downloads/topic])
+   downloads/topic
+   study/topic
+   reference/topic])
 
 (defn path
   "The site path of a topic."
@@ -35,22 +41,28 @@
        [:h3 [:a {:href (url (path topic))} title]]
        [:p summary]])]])
 
-(def ^:private pages-in-order
+(def pages-in-order
+  "All topics as the sidebar lists them."
   (into [(update start/topic :sections conj topic-list)] topics))
 
-(defn- sidebar [current]
+(defn- sidebar
+  "The list of topics. On small screens it folds: it is open in the HTML, so
+  that it works without the script, which closes it."
+  [current]
   [:nav.contents {:aria-label "Guide"}
-   [:ul
-    (for [topic pages-in-order
-          :let [current? (= (:slug topic) (:slug current))]]
-      [:li
-       [:a.topic (cond-> {:href (url (path topic))}
-                   current? (assoc :aria-current "page"))
-        (:title topic)]
-       (when current?
-         [:ul
-          (for [[id heading] (:sections topic)]
-            [:li [:a {:href (str "#" id)} heading]])])])]])
+   [:details {:open true}
+    [:summary "All topics"]
+    [:ul
+     (for [topic pages-in-order
+           :let [current? (= (:slug topic) (:slug current))]]
+       [:li
+        [:a.topic (cond-> {:href (url (path topic))}
+                    current? (assoc :aria-current "page"))
+         (:title topic)]
+        (when current?
+          [:ul
+           (for [[id heading] (:sections topic)]
+             [:li [:a {:href (str "#" id)} heading]])])])]]])
 
 (defn- pager [previous following]
   [:nav.pager {:aria-label "Previous and next topic"}
@@ -78,9 +90,9 @@
          [:h2 [:a {:href (str "#" id)} heading]]
          content])
       (pager previous following)
-      [:p.small "Every option and known limitation is in the "
+      [:p.small "More detail is in the "
        [:a {:href (str config/repo-url "#readme")} "README"]
-       ", every function in the " [:a {:href config/cljdoc-url} "API docs"]
+       " and the " [:a {:href config/cljdoc-url} "API docs"]
        ". Something wrong or missing? "
        [:a {:href (str config/repo-url "/issues")} "Open an issue"] "."]]]}))
 
