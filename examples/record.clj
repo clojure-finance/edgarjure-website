@@ -20,8 +20,9 @@
     (nil? value) ""
     (integer? value) (if (< (abs value) 10000) (str value) (format "%,d" (biginteger value)))
     (number? value) (let [number (double value)]
-                      (if (== number (Math/rint number))
-                        (recur (long number))
+                      ;; Cents do not matter in large amounts
+                      (if (or (== number (Math/rint number)) (<= 10000 (abs number)))
+                        (recur (Math/round number))
                         (format "%.3f" number)))
     (or (string? value) (instance? java.time.temporal.Temporal value)) (str value)
     :else (pr-str value)))

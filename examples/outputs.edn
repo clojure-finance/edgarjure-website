@@ -334,6 +334,21 @@
    "one"
    {:code
     "(def f (e/filing \"AAPL\" :form \"10-K\"))         ; the latest\n(e/filing \"AAPL\" :form \"10-K\" :n 2)            ; two before that\n(e/filing-by-accession \"0000320193-23-000106\") ; always the same one"},
+   "pay"
+   {:code
+    "(-> (e/exec-comp (e/filing \"AAPL\" :form \"DEF 14A\"))\n    (ds/select-columns [:name :year :salary :stock-awards :total])\n    (ds/head 4))",
+    :output
+    {:columns
+     [{:name ":name", :numeric? false}
+      {:name ":year", :numeric? true}
+      {:name ":salary", :numeric? true}
+      {:name ":stock-awards", :numeric? true}
+      {:name ":total", :numeric? true}],
+     :rows
+     [["Tim Cook" "2025" "3,000,000" "57,535,293" "74,294,811"]
+      ["Tim Cook" "2024" "3,000,000" "58,088,946" "74,609,802"]
+      ["Tim Cook" "2023" "3,000,000" "46,970,283" "63,209,845"]
+      ["Kevan Parekh" "2025" "891,519" "18,433,135" "22,467,309"]]}},
    "quarterly"
    {:code
     "(->> (e/quarterly-index 2025 4 :form \"10-K\")\n     (map #(select-keys % [:company-name :date-filed]))\n     (take 3))",
@@ -371,7 +386,26 @@
       ["Total net sales" "478,834" "15" "416,161" "6" "391,035"]]}},
    "text" {:code "(e/text f)\n(e/html f)"}},
   "ownership"
-  {"insiders"
+  {"fund"
+   {:code
+    "(def portfolio\n  (e/obj (first (e/fund-filings \"VOO\" :form \"NPORT-P\"))))\n\n(-> (:holdings portfolio)\n    (ds/sort-by-column :value >)\n    (ds/select-columns [:name :value :percent])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":name", :numeric? false}
+      {:name ":value", :numeric? true}
+      {:name ":percent", :numeric? true}],
+     :rows
+     [["NVIDIA Corp" "144,955,793,079" "8.380"]
+      ["Apple Inc" "127,473,869,487" "7.369"]
+      ["Microsoft Corp" "99,891,083,795" "5.775"]
+      ["Amazon.com Inc" "64,142,693,074" "3.708"]
+      ["Alphabet Inc" "53,059,006,419" "3.067"]]}},
+   "fund-keys"
+   {:code "(select-keys portfolio [:period-of-report :net-assets])",
+    :output
+    {:text
+     "{:period-of-report \"2026-09-30\", :net-assets 1.7297785255333E12}"}},
+   "insiders"
    {:code
     "(def trade (e/obj (e/filing \"AAPL\" :form \"4\")))\n\n(->> (:transactions trade)\n     (map #(select-keys % [:type :coding :shares :price :acquired-disposed]))\n     (take 3))",
     :output
@@ -585,6 +619,21 @@
      [["2026-09-26" "0.488" "0.276" "1.423"]
       ["2025-09-27" "0.469" "0.269" "1.714"]
       ["2024-09-28" "0.462" "0.240" "1.574"]]}},
+   "ratios-quarterly"
+   {:code
+    "(-> (e/ratios \"AAPL\" :form \"10-Q\" :shape :wide)\n    (ds/select-columns [:end \"Gross Margin\" \"Net Margin\" \"ROE\"])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Gross Margin", :numeric? true}
+      {:name "Net Margin", :numeric? true}
+      {:name "ROE", :numeric? true}],
+     :rows
+     [["2026-09-26" "0.488" "0.276" "1.423"]
+      ["2026-06-27" "0.487" "0.276" "1.488"]
+      ["2026-03-28" "0.479" "0.272" "1.415"]
+      ["2025-12-27" "0.473" "0.270" "1.520"]
+      ["2025-09-27" "0.469" "0.269" "1.714"]]}},
    "three"
    {:code
     "(e/income \"AAPL\")\n(e/balance \"AAPL\")\n(e/cashflow \"AAPL\")"},

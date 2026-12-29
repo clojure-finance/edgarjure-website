@@ -23,6 +23,11 @@
     (ds/select-columns [:end "Gross Margin" "Net Margin" "ROE"])
     (ds/head 3))
 
+;;; ratios-quarterly
+(-> (e/ratios "AAPL" :form "10-Q" :shape :wide)
+    (ds/select-columns [:end "Gross Margin" "Net Margin" "ROE"])
+    (ds/head 5))
+
 ;;; quarterly
 (-> (e/income "AAPL" :form "10-Q")
     (ds/filter-column :line-item #(= "Revenue" %))

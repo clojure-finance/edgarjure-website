@@ -4,7 +4,7 @@
 (def topic
   {:slug "filings"
    :title "Filings and their text"
-   :description "Find SEC filings and read them: full text, single sections such as Risk Factors, tables and exhibits."
+   :description "Find SEC filings and read them: full text, single sections such as Risk Factors, tables, executive pay and exhibits."
    :summary "Filings as HTML or plain text, single sections such as Risk Factors, and tables as datasets."
    :lead "Find a filing, then take from it what you need: a section, a table, an exhibit or the whole text."
    :old-id "filings"
@@ -34,6 +34,14 @@
      (list
       [:p "Every data table becomes a dataset, with numbers as numbers. Apple's sales by product, in millions of dollars:"]
       (example "filings" "tables"))]
+    ["pay" "Executive pay"
+     (list
+      [:p "A proxy statement, form DEF 14A, says what the top executives earned. " [:code "e/exec-comp"]
+       " reads its Summary Compensation Table, with one row per person and fiscal year, in dollars:"]
+      (example "filings" "pay")
+      [:p "The other columns have the position, bonus, options and the remaining parts of the total. "
+       "Every company lays out this table in its own way, so " [:code ":adds-up?"]
+       " says whether the parts sum to the total."])]
     ["exhibits" "Exhibits"
      (list
       [:p "Contracts, lists of subsidiaries and press releases are attached as exhibits."]

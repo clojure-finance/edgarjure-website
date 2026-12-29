@@ -33,6 +33,7 @@
        "not later restatements."]
       [:p "With " [:code ":form \"10-Q\""] " there is a row for every quarter, with income and cash flows "
        "over the last twelve months."]
+      (example "statements" "ratios-quarterly")
       [:p "Without " [:code ":shape :wide"] ", each row also has the numerator and the denominator, "
        "so you can check a ratio against the filing. "
        [:code "(e/ratio-definitions)"] " says what each one is made of."])]

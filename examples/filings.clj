@@ -32,6 +32,11 @@
      (filter #(some #{"iPhone"} (get % "col_0")))
      first)
 
+;;; pay
+(-> (e/exec-comp (e/filing "AAPL" :form "DEF 14A"))
+    (ds/select-columns [:name :year :salary :stock-awards :total])
+    (ds/head 4))
+
 ;;; exhibits
 (->> (e/exhibits f)
      (map #(select-keys % [:type :name]))
