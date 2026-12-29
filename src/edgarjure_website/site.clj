@@ -21,16 +21,17 @@
     :body [:section.intro
            [:h1 "Page not found"]
            [:p "There is nothing at this address. Try the "
-            [:a {:href (url "/")} "home page"] "."]]}))
+            [:a {:href (url "/")} "home page"] " or the "
+            [:a {:href (url "/guide/")} "guide"] "."]]}))
 
 (defn pages
   "Every page of the site: a map from site path to a function that returns
   the page's HTML. Paths leave out the base path. A path that ends in a
   slash becomes an `index.html` in that folder."
   []
-  {"/" home/page
-   "/guide/" guide/page
-   "/404.html" not-found-page})
+  (merge {"/" home/page
+          "/404.html" not-found-page}
+         (guide/pages)))
 
 (defn page-file
   "The file of a site path, relative to the site's folder:

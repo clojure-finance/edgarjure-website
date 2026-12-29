@@ -1,5 +1,6 @@
 (ns edgarjure-website.config
-  "Site-wide settings.")
+  "Site-wide settings."
+  (:require [clojure.edn :as edn]))
 
 (def base-path
   "URL prefix the site is served under: GitHub Pages serves a project site
@@ -7,8 +8,9 @@
   "/edgarjure-website")
 
 (def version
-  "The edgarjure release the site documents."
-  "0.5.14")
+  "The edgarjure release the site documents, as set in `deps.edn`."
+  (get-in (edn/read-string (slurp "deps.edn"))
+          [:deps 'com.github.clojure-finance/edgarjure :mvn/version]))
 
 (def install
   "The deps.edn entry for edgarjure."

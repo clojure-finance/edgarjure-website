@@ -3,7 +3,8 @@
             [clojure.string :as str]
             [clojure.test :refer [deftest is]]
             [edgarjure-website.config :as config]
-            [edgarjure-website.site :as site]))
+            [edgarjure-website.site :as site]
+            [edgarjure-website.snippets :as snippets]))
 
 (def ^:private rendered
   "Every page as HTML, by the path of its file."
@@ -62,3 +63,23 @@
   (is (= "no such page or file"
          (broken "index.html" (config/url "/nowhere/"))))
   (is (= "outside the base path" (broken "index.html" "/css/site.css"))))
+
+(deftest former-guide-links-resolve
+  (doseq [id ["setup" "companies" "statements" "as-of" "many-companies"
+              "filings" "ownership" "download"]]
+    (is (nil? (broken "index.html" (config/url (str "/guide/#" id)))) id)))
+
+(deftest outputs-are-up-to-date
+  (let [{:keys [version outputs]} @snippets/recorded]
+    (is (= config/version version) "run `bb record` for the new version")
+    (doseq [topic snippets/topics]
+      (is (= (into {} (map (juxt :id :code)) (:snippets (snippets/read-topic topic)))
+             (update-vals (outputs topic) :code))
+          (str "examples/" topic ".clj changed: run `bb record`")))))
+
+(deftest every-snippet-is-shown
+  (let [sources (str/join (map slurp (map str (fs/glob "src" "**.clj"))))]
+    (doseq [topic snippets/topics
+            {:keys [id]} (:snippets (snippets/read-topic topic))]
+      (is (str/includes? sources (str "example \"" topic "\" \"" id "\""))
+          (str topic "/" id " is on no page")))))

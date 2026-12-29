@@ -1,5 +1,5 @@
 (ns edgarjure-website.as-of
-  "The home page's demo of `:as-of`: Apple's net income as it was known on
+  "The demo of `:as-of` on the home page and in the guide: Apple's net income as it was known on
   a date the reader picks. Without JavaScript it shows the first date.
   `resources/public/js/site.js` moves it; all data and text are here.")
 

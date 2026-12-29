@@ -5,16 +5,19 @@
  ;; into Babashka.
 
  :tasks
- {:requires ([edgarjure-website.site :as site])
-
-  build
+ {build
   {:doc "Write the site to public/edgarjure-website/"
+   :requires ([edgarjure-website.site :as site])
    :task (site/build!)}
 
   serve
   {:doc "Serve at http://localhost:3000/edgarjure-website/, rebuilding on changes (bb serve 3001 for another port)"
    :requires ([edgarjure-website.serve :as serve])
    :task (serve/serve! (parse-long (or (first *command-line-args*) "3000")))}
+
+  record
+  {:doc "Run the code examples with the released edgarjure and record their outputs (needs the Clojure CLI)"
+   :task (clojure "-M:record")}
 
   test
   {:doc "Check that pages render and internal links resolve"

@@ -4,30 +4,37 @@ The website for [edgarjure](https://github.com/clojure-finance/edgarjure), a Clo
 
 ## Development
 
-The only requirement is Babashka 1.12.218 or newer. There are no dependencies to download: Hiccup and the preview's web server are built into it.
+The only requirement is Babashka 1.12.218 or newer. There are no dependencies to download: Hiccup and the preview's web server are built into it. Only `bb record` needs more: the Clojure CLI and Java 21 or newer.
 
 ```bash
 bb serve   # preview at http://localhost:3000/edgarjure-website/
-bb test    # pages render, internal links resolve
+bb test    # pages render, internal links resolve, recorded outputs fit the examples
 bb build   # write the site to public/edgarjure-website/
+bb record  # run the examples and record their outputs
 ```
 
-`bb serve` shows the built files and rebuilds them when something in `src/`, `resources/` or `bb.edn` has changed, so refresh the browser to see an edit. If the build fails, the browser shows the error. For another port: `bb serve 3001`.
+`bb serve` shows the built files and rebuilds them when something in `src/`, `examples/`, `resources/`, `bb.edn` or `deps.edn` has changed, so refresh the browser to see an edit. If the build fails, the browser shows the error. For another port: `bb serve 3001`.
 
 ## Layout
 
 - `bb.edn`: the tasks above
+- `deps.edn`: edgarjure's version, for the examples and for every page
+- `examples/`: the code examples, one file per topic
+  - `record.clj`: runs them against the live SEC site
+  - `outputs.edn`: the recorded outputs, written by `bb record`
 - `src/edgarjure_website/`
-  - `config.clj`: base path, edgarjure's version, external addresses
-  - `layout.clj`: page frame (head, top bar, footer) and code blocks
+  - `config.clj`: base path, external addresses
+  - `layout.clj`: page frame (head, top bar, footer), code blocks and examples with their output
   - `home.clj`: the home page
-  - `as_of.clj`: the home page's interactive demo of `:as-of` (its data and text)
-  - `guide.clj`: the guide, one page with the most common tasks
+  - `as_of.clj`: the interactive demo of `:as-of` (its data and text)
+  - `guide.clj`: the frame of the guide (sidebar, previous and next) and the order of its topics
+  - `guide/`: the content, one namespace per topic
+  - `snippets.clj`: reads the examples and their outputs
   - `site.clj`: the map of pages, and the build
   - `serve.clj`: the preview
 - `resources/public/`: files copied to the site as they are
   - `css/site.css`: all styles, plain CSS; colours are variables at the top and follow the system's light or dark setting
-  - `js/site.js`: copy buttons, the guide's contents and the demo; the pages work without it
+  - `js/site.js`: copy buttons, the marker in the guide's sidebar and the demo; the pages work without it
   - `img/`: images
 - `test/`: the site's tests
 
@@ -39,9 +46,21 @@ bb build   # write the site to public/edgarjure-website/
 
 Build internal addresses with `config/url`: it adds the base path, and `bb test` fails on a link without it.
 
+### Adding a Topic to the Guide
+
+Write a namespace in `guide/` with a `topic` map like its siblings, and add it to `topics` in `guide.clj`. The sidebar, the previous and next links and the home page's list follow from that.
+
+### Code Examples
+
+Each file in `examples/` holds the snippets of one topic. A line `;;; id` begins a snippet, and `(layout/example "statements" "ratios")` shows it with its recorded output: a dataset as a table, anything else as text. After the id, `:no-output` hides the result and `:not-run` only shows the code. A new file also goes into `topics` in `snippets.clj`.
+
+The download examples write to `data/filings` and `data/extracted`, which each recording empties first.
+
+After a change, run `bb record` and commit `outputs.edn`; `bb test` fails while the two differ. The recorder sends the SEC a generic name and address; set `EDGAR_IDENTITY` to use your own.
+
 ### On an edgarjure Release
 
-Set `version` in `config.clj`. The outputs on the home page and in the guide are from real runs, so run those snippets again with the new version and update what changed (also after Apple's new 10-K each autumn). The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
+Set the version in `deps.edn`, run `bb record` and read the diff of `examples/outputs.edn`: the text around an example may have to follow. Do the same after Apple's new 10-K each autumn. The figures of the `:as-of` demo are in `as_of.clj`; they are history and change only if the library reads them differently.
 
 ## Deploying
 

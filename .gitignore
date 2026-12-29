@@ -2,3 +2,5 @@
 /.clj-kondo/
 /.lsp/
 .nrepl-port
+/data/
+.cpcache/

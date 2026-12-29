@@ -21,9 +21,9 @@ if (navigator.clipboard) {
   }
 }
 
-// ---------- The guide's contents: mark the section being read ----------
+// ---------- The guide's sidebar: mark the section being read ----------
 
-const tocLinks = [...document.querySelectorAll(".contents a")];
+const tocLinks = [...document.querySelectorAll(".contents a[href^='#']")];
 if (tocLinks.length) {
   const sections = tocLinks.map(a => document.getElementById(a.hash.slice(1)));
   const mark = () => {
@@ -40,7 +40,7 @@ if (tocLinks.length) {
   mark();
 }
 
-// ---------- The home page's :as-of demo ----------
+// ---------- The :as-of demo ----------
 
 for (const demo of document.querySelectorAll("[data-asof]")) {
   const DAY = 86400000;

@@ -23,7 +23,7 @@
   "Modification times by path. Any edit, new file or deletion changes it."
   []
   (into {}
-        (for [root ["bb.edn" "src" "resources"]
+        (for [root ["bb.edn" "deps.edn" "examples" "src" "resources"]
               file (if (fs/directory? root) (fs/glob root "**") [root])]
           [(str file) (fs/file-time->millis (fs/last-modified-time file))])))
 

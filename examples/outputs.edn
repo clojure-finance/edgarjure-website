@@ -1,0 +1,401 @@
+;; Written by `bb record`. Do not edit.
+{:version "0.5.14",
+ :date "2026-12-29",
+ :outputs
+ {"companies"
+  {"concepts"
+   {:code
+    "(-> (e/concepts \"AAPL\")\n    (ds/filter-column :concept #(re-find #\"^Revenue\" %))\n    (ds/select-columns [:concept :label]))",
+    :output
+    {:columns
+     [{:name ":concept", :numeric? false}
+      {:name ":label", :numeric? false}],
+     :rows
+     [["Revenues" "Revenues"]
+      ["RevenueFromContractWithCustomerExcludingAssessedTax"
+       "Revenue from Contract with Customer, Excluding Assessed Tax"]]}},
+   "failed"
+   {:code
+    "(:failed (meta (e/panel [\"AAPL\" \"NOSUCH\"] :concept \"Assets\")))",
+    :output
+    {:text
+     "[{:ticker \"NOSUCH\",\n  :type :edgar.company/unknown-ticker,\n  :message \"Unknown ticker: NOSUCH\"}]"}},
+   "frame"
+   {:code
+    "(-> (e/frame \"Assets\" \"CY2023Q4I\")\n    (ds/sort-by-column :val >)\n    (ds/select-columns [:entityName :val])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":entityName", :numeric? false}
+      {:name ":val", :numeric? true}],
+     :rows
+     [["FEDERAL NATIONAL MORTGAGE ASSOCIATION FANNIE MAE"
+       "4,325,437,000,000"]
+      ["JPMorgan Chase & Co" "3,875,393,000,000"]
+      ["Federal Home Loan Mortgage Corporation" "3,280,976,000,000"]
+      ["Bank of America Corporation" "3,180,151,000,000"]
+      ["Citigroup Inc" "2,412,000,000,000"]]}},
+   "panel"
+   {:code
+    "(def panel\n  (e/panel [\"AAPL\" \"MSFT\" \"GOOG\"]\n           :concept [\"Assets\" \"NetIncomeLoss\"]\n           :form \"10-K\"\n           :start-date \"2024-01-01\"))\n\n(e/pivot panel)",
+    :output
+    {:columns
+     [{:name ":ticker", :numeric? false}
+      {:name ":end", :numeric? false}
+      {:name "Assets", :numeric? true}
+      {:name "NetIncomeLoss", :numeric? true}],
+     :rows
+     [["AAPL" "2026-09-26" "404,548,000,000" "132,175,000,000"]
+      ["AAPL" "2025-09-27" "359,241,000,000" "112,010,000,000"]
+      ["AAPL" "2024-09-28" "364,980,000,000" "93,736,000,000"]
+      ["GOOG" "2025-12-31" "595,281,000,000" "132,170,000,000"]
+      ["GOOG" "2024-12-31" "450,256,000,000" "100,118,000,000"]
+      ["MSFT" "2026-06-30" "758,376,000,000" "133,749,000,000"]
+      ["MSFT" "2025-06-30" "619,003,000,000" "101,832,000,000"]
+      ["MSFT" "2024-06-30" "512,163,000,000" "88,136,000,000"]]}}},
+  "downloads"
+  {"batch"
+   {:code
+    "(-> (download/download-batch! [\"AAPL\" \"MSFT\"] \"data/filings\"\n                              :form \"10-K\" :limit 2 :skip-existing? true)\n    (update-vals #(frequencies (map :status %))))",
+    :output {:text "{\"AAPL\" {:skipped 2}, \"MSFT\" {:ok 2}}"}},
+   "cache"
+   {:code
+    "(e/enable-disk-cache!)   ; in ~/.edgarjure/http-cache\n(e/disk-cache-stats)     ; number of entries and bytes\n(e/clear-disk-cache!)    ; delete them\n(e/disable-disk-cache!)  ; back to memory only"},
+   "extract"
+   {:code
+    "(require '[edgar.extract :as extract])\n\n(extract/batch-extract! (e/filings \"AAPL\" :form \"10-K\" :limit 2)\n                        \"data/extracted\"\n                        :items #{\"7\" \"1A\"}\n                        :skip-existing? true)",
+    :output
+    {:text
+     "({:accession-number \"0000320193-26-000026\", :status :ok, :items (\"1A\" \"7\")}\n {:accession-number \"0000320193-25-000079\", :status :ok, :items (\"1A\" \"7\")})"}},
+   "index"
+   {:code
+    "(download/download-index! 2024 2024 \"data/index\" :type \"master\")"},
+   "one"
+   {:code
+    "(require '[edgar.download :as download])\n\n(download/download-filings! \"AAPL\" \"data/filings\" :form \"10-K\" :limit 2)",
+    :output
+    {:text
+     "({:status :ok,\n  :path\n  \"data/filings/10-K/0000320193/0000320193-26-000026/aapl-20260926.htm\"}\n {:status :ok,\n  :path\n  \"data/filings/10-K/0000320193/0000320193-25-000079/aapl-20250927.htm\"})"}}},
+  "filings"
+  {"daily"
+   {:code "(count (e/daily-filings \"2026-03-10\" :form \"8-K\"))",
+    :output {:text "224"}},
+   "exhibit"
+   {:code
+    "(def ex (e/exhibit f \"EX-21.1\"))\n(e/filing-document f (:name ex))"},
+   "exhibits"
+   {:code
+    "(->> (e/exhibits f)\n     (map #(select-keys % [:type :name]))\n     (take 4))",
+    :output
+    {:text
+     "({:type \"EX-4.1\", :name \"a10-kexhibit4109262026.htm\"}\n {:type \"EX-10.13\", :name \"a10-kexhibit101309262026.htm\"}\n {:type \"EX-10.14\", :name \"a10-kexhibit101409262026.htm\"}\n {:type \"EX-10.15\", :name \"a10-kexhibit101509262026.htm\"})"}},
+   "item"
+   {:code
+    "(def risks (e/item f \"1A\"))\n\n{:title (:title risks)\n :words (count (clojure.string/split (:text risks) #\"\\s+\"))}",
+    :output {:text "{:title \"Risk Factors\", :words 12328}"}},
+   "items"
+   {:code
+    "(-> (e/items (e/filing \"AAPL\" :form \"10-Q\") :only #{\"I-2\" \"II-1A\"})\n    (update-vals :title))",
+    :output
+    {:text
+     "{\"I-2\"\n \"Management’s Discussion and Analysis of Financial Condition and Results of Operations\",\n \"II-1A\" \"Risk Factors\"}"}},
+   "list"
+   {:code
+    "(-> (e/filings-dataset \"AAPL\" :form \"10-K\")\n    (ds/select-columns [:form :filingDate :reportDate :accessionNumber])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":form", :numeric? false}
+      {:name ":filingDate", :numeric? false}
+      {:name ":reportDate", :numeric? false}
+      {:name ":accessionNumber", :numeric? false}],
+     :rows
+     [["10-K" "2026-11-03" "2026-09-26" "0000320193-26-000026"]
+      ["10-K" "2025-10-31" "2025-09-27" "0000320193-25-000079"]
+      ["10-K" "2024-11-01" "2024-09-28" "0000320193-24-000123"]]}},
+   "one"
+   {:code
+    "(def f (e/filing \"AAPL\" :form \"10-K\"))         ; the latest\n(e/filing \"AAPL\" :form \"10-K\" :n 2)            ; two before that\n(e/filing-by-accession \"0000320193-23-000106\") ; always the same one"},
+   "quarterly"
+   {:code
+    "(->> (e/quarterly-index 2025 4 :form \"10-K\")\n     (map #(select-keys % [:company-name :date-filed]))\n     (take 3))",
+    :output
+    {:text
+     "({:company-name \"OPTICAL CABLE CORP\", :date-filed \"2025-12-18\"}\n {:company-name \"GEOSPACE TECHNOLOGIES CORP\", :date-filed \"2025-11-21\"}\n {:company-name \"MGT CAPITAL INVESTMENTS, INC.\", :date-filed \"2025-11-10\"})"}},
+   "search"
+   {:code
+    "(->> (e/search-filings \"\\\"climate risk\\\"\" :forms [\"10-K\"]\n                       :start-date \"2024-01-01\" :end-date \"2024-01-31\")\n     (map #(select-keys % [:companyName :filingDate]))\n     (take 3))",
+    :output
+    {:text
+     "({:companyName \"CARNIVAL CORP  (CCL)  (CIK 0000815097)\",\n  :filingDate \"2024-01-26\"}\n {:companyName \"KB HOME  (KBH)  (CIK 0000795266)\",\n  :filingDate \"2024-01-19\"}\n {:companyName \"BOEING CO  (BA)  (CIK 0000012927)\",\n  :filingDate \"2024-01-31\"})"}},
+   "tables"
+   {:code
+    ";; The first table with a row for the iPhone\n(->> (e/tables f)\n     (filter #(some #{\"iPhone\"} (get % \"col_0\")))\n     first)",
+    :output
+    {:columns
+     [{:name "col_0", :numeric? false}
+      {:name "2026", :numeric? true}
+      {:name "Change", :numeric? true}
+      {:name "2025", :numeric? true}
+      {:name "Change_1", :numeric? true}
+      {:name "2024", :numeric? true}],
+     :rows
+     [["iPhone" "254,098" "21" "209,586" "4" "201,183"]
+      ["Mac" "37,929" "13" "33,708" "12" "29,984"]
+      ["iPad" "27,929" "" "28,023" "5" "26,694"]
+      ["Wearables, Home and Accessories"
+       "35,577"
+       ""
+       "35,686"
+       "-4"
+       "37,005"]
+      ["Services (1)" "123,301" "13" "109,158" "14" "96,169"]
+      ["Total net sales" "478,834" "15" "416,161" "6" "391,035"]]}},
+   "text" {:code "(e/text f)\n(e/html f)"}},
+  "ownership"
+  {"insiders"
+   {:code
+    "(def trade (e/obj (e/filing \"AAPL\" :form \"4\")))\n\n(->> (:transactions trade)\n     (map #(select-keys % [:type :coding :shares :price :acquired-disposed]))\n     (take 3))",
+    :output
+    {:text
+     "({:type :non-derivative,\n  :coding \"S\",\n  :shares 2480.0,\n  :price 345.04,\n  :acquired-disposed \"D\"})"}},
+   "institutions"
+   {:code
+    "(def berkshire (e/obj (e/filing \"BRK-A\" :form \"13F-HR\")))\n\n(-> (:holdings berkshire)\n    (ds/sort-by-column :value >)\n    (ds/select-columns [:name :value :shares])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":name", :numeric? false}
+      {:name ":value", :numeric? true}
+      {:name ":shares", :numeric? true}],
+     :rows
+     [["AMERICAN EXPRESS CO" "45,329,463,785" "149,061,045"]
+      ["APPLE INC" "26,862,998,356" "80,664,820"]
+      ["COCA COLA CO" "24,336,772,512" "282,722,729"]
+      ["ALPHABET INC" "22,648,882,605" "65,824,467"]
+      ["APPLE INC" "20,495,045,864" "61,542,988"]]}},
+   "institutions-keys"
+   {:code
+    "(select-keys berkshire [:period-of-report :table-entry-count :total-value])",
+    :output
+    {:text
+     "{:period-of-report \"2026-09-30\",\n :table-entry-count 89,\n :total-value 304196581325}"}},
+   "stakes"
+   {:code
+    "(->> (e/obj (e/filing \"AAPL\" :form \"SCHEDULE 13G\"))\n     :reporting-persons\n     (map #(select-keys % [:name :aggregate-owned :percent-of-class])))",
+    :output
+    {:text
+     "({:name \"Vanguard Capital Management\",\n  :aggregate-owned 1.099168953E9,\n  :percent-of-class 7.48})"}}},
+  "point_in_time"
+  {"after"
+   {:code
+    "(-> (e/income \"AAPL\" :as-of \"2010-01-31\" :shape :wide)\n    (ds/select-columns [:end \"Net Income\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Net Income", :numeric? true}],
+     :rows
+     [["2009-09-26" "8,235,000,000"]
+      ["2008-09-27" "6,119,000,000"]
+      ["2007-09-29" "3,495,000,000"]]}},
+   "before"
+   {:code
+    "(-> (e/income \"AAPL\" :as-of \"2009-12-31\" :shape :wide)\n    (ds/select-columns [:end \"Net Income\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Net Income", :numeric? true}],
+     :rows
+     [["2009-09-26" "5,704,000,000"]
+      ["2008-09-27" "4,834,000,000"]
+      ["2007-09-29" "3,496,000,000"]]}},
+   "everywhere"
+   {:code
+    "(e/financials \"AAPL\" :as-of \"2022-01-01\")\n(e/ratios \"AAPL\" :as-of \"2022-01-01\")\n(e/panel [\"AAPL\" \"MSFT\"] :concept \"Assets\" :as-of \"2022-01-01\")"},
+   "facts"
+   {:code
+    "(-> (e/facts \"AAPL\" :concept \"Assets\" :form \"10-K\")\n    (ds/filter-column :filed #(neg? (compare (str %) \"2022-01-01\")))\n    (ds/select-columns [:end :val :filed])\n    (ds/head 2))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":val", :numeric? true}
+      {:name ":filed", :numeric? false}],
+     :rows
+     [["2021-09-25" "351,002,000,000" "2021-10-29"]
+      ["2020-09-26" "323,888,000,000" "2021-10-29"]]}}},
+  "start"
+  {"lookup"
+   {:code
+    "[(e/cik \"AAPL\") (e/company-name \"AAPL\") (e/ticker 1652044)]",
+    :output {:text "[\"0000320193\" \"Apple Inc.\" \"GOOGL\"]"}},
+   "metadata"
+   {:code
+    "(-> (e/company-metadata \"AAPL\")\n    (select-keys [:name :sic :sic-description :fiscal-year-end]))",
+    :output
+    {:text
+     "{:name \"Apple Inc.\",\n :sic \"3571\",\n :sic-description \"Electronic Computers\",\n :fiscal-year-end \"0925\"}"}},
+   "net-income"
+   {:code
+    "(-> (e/income \"AAPL\" :shape :wide)\n    (ds/select-columns [:end \"Revenue\" \"Net Income\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Revenue", :numeric? true}
+      {:name "Net Income", :numeric? true}],
+     :rows
+     [["2026-09-26" "478,834,000,000" "132,175,000,000"]
+      ["2025-09-27" "416,161,000,000" "112,010,000,000"]
+      ["2024-09-28" "391,035,000,000" "93,736,000,000"]]}},
+   "search"
+   {:code "(e/search \"apple\" :limit 2)",
+    :output
+    {:text
+     "[{:cik \"0000320193\", :name \"Apple Inc.\", :tickers [\"AAPL\"]}\n {:cik \"0001418121\",\n  :name \"Apple Hospitality REIT, Inc.\",\n  :tickers [\"APLE\"]}]"}},
+   "setup"
+   {:code
+    "(require '[edgar.api :as e]\n         '[tech.v3.dataset :as ds])\n\n(e/init! \"Your Name your@email.com\")"}},
+  "statements"
+  {"bank"
+   {:code
+    "(-> (e/income \"JPM\" :shape :wide)\n    (ds/select-columns [:end \"Net Interest Income\"\n                        \"Provision for Credit Losses\" \"Net Income\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Net Interest Income", :numeric? true}
+      {:name "Provision for Credit Losses", :numeric? true}
+      {:name "Net Income", :numeric? true}],
+     :rows
+     [["2025-12-31" "95,443,000,000" "14,212,000,000" "57,048,000,000"]
+      ["2024-12-31" "92,583,000,000" "10,678,000,000" "58,471,000,000"]
+      ["2023-12-31"
+       "89,267,000,000"
+       "9,320,000,000"
+       "49,552,000,000"]]}},
+   "derived"
+   {:code
+    "(-> (e/cashflow \"AAPL\" :view :standardized)\n    (ds/filter-column :line-item #(= \"Free Cash Flow\" %))\n    (ds/select-columns [:end :line-item :val :method :derived-from])\n    (ds/head 2))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":line-item", :numeric? false}
+      {:name ":val", :numeric? true}
+      {:name ":method", :numeric? false}
+      {:name ":derived-from", :numeric? false}],
+     :rows
+     [["2026-09-26"
+       "Free Cash Flow"
+       "136,056,000,000"
+       ":derived"
+       "[\"Operating Cash Flow\" \"Capex\"]"]
+      ["2025-09-27"
+       "Free Cash Flow"
+       "98,767,000,000"
+       ":derived"
+       "[\"Operating Cash Flow\" \"Capex\"]"]]}},
+   "long"
+   {:code
+    "(-> (e/balance \"AAPL\")\n    (ds/select-columns [:end :line-item :val :form :filed])\n    (ds/head 4))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":line-item", :numeric? false}
+      {:name ":val", :numeric? true}
+      {:name ":form", :numeric? false}
+      {:name ":filed", :numeric? false}],
+     :rows
+     [["2026-09-26" "AOCI" "-6,422,000,000" "10-K" "2026-11-03"]
+      ["2026-09-26"
+       "Accounts Payable"
+       "82,252,000,000"
+       "10-K"
+       "2026-11-03"]
+      ["2026-09-26"
+       "Accounts Receivable"
+       "43,817,000,000"
+       "10-K"
+       "2026-11-03"]
+      ["2026-09-26"
+       "Cash and Equivalents"
+       "36,305,000,000"
+       "10-K"
+       "2026-11-03"]]}},
+   "match-rates"
+   {:code
+    "(-> (e/reclass-rules :income)\n    (get-in [:validation :targets])\n    (select-keys [\"Revenue (Compustat)\" \"COGS (Compustat)\"\n                  \"OIADP (Compustat)\"]))",
+    :output
+    {:text
+     "{\"Revenue (Compustat)\" {:rate 0.87, :n 5907, :no-value 471},\n \"COGS (Compustat)\" {:rate 0.42, :n 5912, :no-value 742},\n \"OIADP (Compustat)\" {:rate 0.28, :n 5963, :no-value 800}}"}},
+   "quarterly"
+   {:code
+    "(-> (e/income \"AAPL\" :form \"10-Q\")\n    (ds/filter-column :line-item #(= \"Revenue\" %))\n    (ds/select-columns [:end :duration-months :val :val-q :val-ltm])\n    (ds/head 5))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":duration-months", :numeric? true}
+      {:name ":val", :numeric? true}
+      {:name ":val-q", :numeric? true}
+      {:name ":val-ltm", :numeric? true}],
+     :rows
+     [["2026-06-27"
+       "3"
+       "109,417,000,000"
+       "109,417,000,000"
+       "466,823,000,000"]
+      ["2026-06-27"
+       "9"
+       "364,357,000,000"
+       "109,417,000,000"
+       "466,823,000,000"]
+      ["2026-03-28"
+       "3"
+       "111,184,000,000"
+       "111,184,000,000"
+       "451,442,000,000"]
+      ["2026-03-28"
+       "6"
+       "254,940,000,000"
+       "111,184,000,000"
+       "451,442,000,000"]
+      ["2025-12-27"
+       "3"
+       "143,756,000,000"
+       "143,756,000,000"
+       "435,617,000,000"]]}},
+   "ratios"
+   {:code
+    "(-> (e/ratios \"AAPL\" :shape :wide)\n    (ds/select-columns [:end \"Gross Margin\" \"Net Margin\" \"ROE\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Gross Margin", :numeric? true}
+      {:name "Net Margin", :numeric? true}
+      {:name "ROE", :numeric? true}],
+     :rows
+     [["2026-09-26" "0.488" "0.276" "1.423"]
+      ["2025-09-27" "0.469" "0.269" "1.714"]
+      ["2024-09-28" "0.462" "0.240" "1.574"]]}},
+   "three"
+   {:code
+    "(e/income \"AAPL\")\n(e/balance \"AAPL\")\n(e/cashflow \"AAPL\")"},
+   "views"
+   {:code
+    "(e/income \"AAPL\" :view :as-reported)\n(e/income \"AAPL\" :view :normalized)\n(e/income \"AAPL\" :view :standardized)\n(e/income \"AAPL\" :view :compustat)"},
+   "wide"
+   {:code
+    "(-> (e/balance \"AAPL\" :shape :wide)\n    (ds/select-columns [:end \"Total Assets\" \"Total Liabilities\"\n                        \"Stockholders Equity\"])\n    (ds/head 3))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name "Total Assets", :numeric? true}
+      {:name "Total Liabilities", :numeric? true}
+      {:name "Stockholders Equity", :numeric? true}],
+     :rows
+     [["2026-09-26"
+       "404,548,000,000"
+       "292,455,000,000"
+       "112,093,000,000"]
+      ["2025-09-27"
+       "359,241,000,000"
+       "285,508,000,000"
+       "73,733,000,000"]
+      ["2024-09-28"
+       "364,980,000,000"
+       "308,030,000,000"
+       "56,950,000,000"]]}}}}}

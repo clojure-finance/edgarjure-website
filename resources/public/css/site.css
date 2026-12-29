@@ -114,6 +114,40 @@ button { cursor: pointer; font: inherit; }
   .code:hover .copy, .copy:focus-visible { opacity: 1; }
 }
 
+/* Code with its recorded output below, as one block */
+.example { margin: 0 0 1.25rem; min-width: 0; }
+.example pre { margin: 0; }
+.example:has(.output) .code pre { border-radius: 6px 6px 0 0; }
+
+.output {
+  border: 1px solid var(--rule);
+  border-radius: 0 0 6px 6px;
+  border-top: 0;
+  overflow-x: auto;
+}
+.output pre { background: none; overflow: visible; width: max-content; }
+.output .keyword { color: var(--keyword); }
+.output .string { color: var(--string); }
+
+.output table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+.output th, .output td {
+  padding: 0.4rem 0.7rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.output :is(th, td):first-child { padding-left: 1.25rem; }
+.output :is(th, td):last-child { padding-right: 1.25rem; }
+.output th { color: var(--muted); font-weight: 600; }
+.output td { border-top: 1px solid var(--rule); }
+.output .number { text-align: right; }
+
+.small { color: var(--muted); font-size: 0.9rem; }
+
 /* ---------- Frame ---------- */
 
 .inner {
@@ -339,10 +373,42 @@ main section { margin-top: 3.5rem; }
 .text { min-width: 0; }
 .text h2 a { color: inherit; text-decoration: none; }
 .text h2 a:hover { text-decoration: underline; }
+.text .asof { margin-bottom: 1.5rem; }
+.text > .small { margin-top: 2rem; }
+
+.text dt { margin-top: 0.75rem; }
+.text dd { margin: 0; }
+.text dl { margin: 0 0 1.25rem; }
+
+.topics { list-style: none; margin: 0; padding: 0; }
+.topics li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.topics p { margin: 0; }
 
 .contents ul { list-style: none; margin: 0; padding: 0; }
 .contents a { display: block; padding: 0.3rem 0; text-decoration: none; }
 .contents a:hover { text-decoration: underline; }
+.contents .topic { color: var(--ink); }
+.contents .topic[aria-current] { color: var(--ink-strong); font-weight: 700; }
+.contents ul ul a {
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.925rem;
+  padding: 0.25rem 0 0.25rem 0.9rem;
+}
+.contents ul ul a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+.pager { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 3.5rem; }
+.pager a {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  flex: 1 1 14rem;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager span { color: var(--muted); display: block; font-size: 0.85rem; font-weight: 400; }
+.pager .next { text-align: right; }
 
 @media (max-width: 59.99rem) {
   .guide { display: flex; flex-direction: column; }
@@ -350,20 +416,20 @@ main section { margin-top: 3.5rem; }
   .text { display: contents; }
   .text .intro { order: -2; }
   .contents { margin-top: 1.5rem; order: -1; }
-  .contents ul { columns: 14rem; }
+  .contents > ul { columns: 14rem; }
   .text section { min-width: 0; }
 }
 
 @media (min-width: 60rem) {
   .guide { display: grid; gap: 4rem; grid-template-columns: 15rem minmax(0, 46rem); }
-  .contents { align-self: start; margin-top: 3.5rem; position: sticky; top: 6rem; }
-  .contents a {
-    border-left: 2px solid var(--rule);
-    color: var(--muted);
-    font-size: 0.95rem;
-    padding: 0.35rem 0 0.35rem 1rem;
+  .contents {
+    align-self: start;
+    margin-top: 3.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    position: sticky;
+    top: 6rem;
   }
-  .contents a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 }
 
 /* ---------- Phones ---------- */

@@ -2,6 +2,7 @@
   "The frame every page shares: head, top bar and footer."
   (:require [clojure.string :as str]
             [edgarjure-website.config :as config :refer [url]]
+            [edgarjure-website.snippets :as snippets]
             [hiccup2.core :as h]))
 
 (def ^:private nav
@@ -22,7 +23,8 @@
      [:ul
       (for [[label href] nav]
         [:li [:a (cond-> {:href href}
-                   (str/starts-with? (url path) href) (assoc :aria-current "page"))
+                   (str/starts-with? (url path) href)
+                   (assoc :aria-current (if (= (url path) href) "page" "true")))
               label
               (when-not (str/starts-with? href "/")
                 [:span.arrow {:aria-hidden "true"} "↗"])]])]]]])
@@ -57,6 +59,28 @@
   "A block of Clojure code. The script adds a copy button."
   [text]
   [:div.code [:pre {:tabindex 0} [:code (highlight text)]]])
+
+(defn- output-table [{:keys [columns rows]}]
+  [:table
+   [:thead
+    [:tr (for [{:keys [name numeric?]} columns]
+           [:th {:scope "col" :class (when numeric? "number")} name])]]
+   [:tbody
+    (for [row rows]
+      [:tr (for [[{:keys [numeric?]} value] (map vector columns row)]
+             [:td {:class (when numeric? "number")} value])])]])
+
+(defn example
+  "A snippet from `examples/` and below it the recorded output, if any."
+  [topic id]
+  (let [{snippet-code :code :keys [output]} (snippets/snippet topic id)]
+    [:div.example
+     (code snippet-code)
+     (when output
+       [:div.output {:tabindex 0 :role "group" :aria-label "Output"}
+        (if (:text output)
+          [:pre [:code (highlight (:text output))]]
+          (output-table output))])]))
 
 (defn page
   "A complete HTML page as a string. `path` is the page's site path, such

@@ -1,0 +1,7 @@
+;; Only for `bb record`, which runs the examples on the JVM. The site itself
+;; needs nothing but Babashka. edgarjure's version is set here, for the
+;; examples and for every page.
+{:paths ["src" "examples"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.4"}
+        com.github.clojure-finance/edgarjure {:mvn/version "0.5.14"}}
+ :aliases {:record {:main-opts ["-m" "record"]}}}
