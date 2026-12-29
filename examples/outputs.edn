@@ -1,5 +1,5 @@
 ;; Written by `bb record`. Do not edit.
-{:version "0.5.14",
+{:version "0.5.15",
  :date "2026-12-29",
  :api
  {"edgar.api/balance"
@@ -54,6 +54,7 @@
   {:arguments ["filing-map" "doc-name"], :options []},
   "edgar.api/enable-disk-cache!" {:arguments [], :options []},
   "edgar.api/enable-fsds!" {:arguments [], :options []},
+  "edgar.api/exec-comp" {:arguments ["filing-map"], :options []},
   "edgar.api/exhibit"
   {:arguments ["filing-map" "exhibit-type"], :options []},
   "edgar.api/exhibits" {:arguments ["filing-map"], :options []},
@@ -99,6 +100,15 @@
    :options
    [{:name "taxonomy", :default "\"us-gaap\""}
     {:name "unit", :default "\"USD\""}]},
+  "edgar.api/fund" {:arguments ["ticker-or-id"], :options []},
+  "edgar.api/fund-filings"
+  {:arguments ["ticker-or-id"],
+   :options
+   [{:name "form"}
+    {:name "start-date"}
+    {:name "end-date"}
+    {:name "include-amends?", :default "false"}
+    {:name "limit"}]},
   "edgar.api/html" {:arguments ["filing-map"], :options []},
   "edgar.api/income"
   {:arguments ["ticker-or-cik"],
@@ -149,7 +159,8 @@
   "edgar.api/ratios"
   {:arguments ["ticker-or-cik"],
    :options
-   [{:name "shape", :default ":long"}
+   [{:name "form", :default "\"10-K\""}
+    {:name "shape", :default ":long"}
     {:name "as-of"}
     {:name "industry"}]},
   "edgar.api/reclass-rules" {:arguments ["statement"], :options []},

@@ -15,7 +15,7 @@
    "include-amends?" "Also amended filings, such as 10-K/A"
    "shape" ":long has one row per value, :wide one row per period"
    "as-of" "Only what had been filed by this day, \"YYYY-MM-DD\""
-   "view" ":normalized (default), :as-reported, :standardized or :compustat"
+   "view" ":normalized (default), :as-reported, :standardized or :reclassified"
    "industry" ":standard, :bank, :insurance or :reit; by default from the company's industry code"
    "concepts" "Your own line items, [[label concept ...] ...], in place of the built-in ones"
    "concept" "One XBRL name or several; by default all"
@@ -44,7 +44,7 @@
      ["edgar.api/disk-cache-stats" "Folder, number of entries and bytes; nil when the cache is off."]
      ["edgar.api/clear-disk-cache!" "Delete all entries of the disk cache."
       {"dir" "The folder; by default the one in use"}]
-     ["edgar.api/enable-fsds!" "Use the SEC's quarterly Financial Statement Data Sets to improve the income statement of the :compustat view. Downloads 50 to 130 MB per quarter when first needed."
+     ["edgar.api/enable-fsds!" "Use the SEC's quarterly Financial Statement Data Sets to improve the income statement of the :reclassified view. Downloads 50 to 130 MB per quarter when first needed."
       {"dir" "The folder; by default ~/.edgarjure/fsds"}]
      ["edgar.api/disable-fsds!" "Stop using these data sets. The files stay."]]]
    ["companies" "Companies"
@@ -60,11 +60,12 @@
      ["edgar.api/balance" "The balance sheet." statement-form]
      ["edgar.api/cashflow" "The cash flow statement." statement-form]
      ["edgar.api/financials" "All three, as a map with :income, :balance and :cashflow." statement-form]
-     ["edgar.api/ratios" "Fifteen financial ratios per fiscal year."]
+     ["edgar.api/ratios" "Fifteen financial ratios per fiscal year or quarter."
+      {"form" "\"10-K\" for fiscal years, \"10-Q\" for every quarter, over the last twelve months"}]
      ["edgar.api/ratio-definitions" "What each ratio is made of."]
      ["edgar.api/concepts-for" "The XBRL names behind each line item of :income, :balance or :cash-flow."
       {"industry" ":standard, :bank, :insurance or :reit"}]
-     ["edgar.api/reclass-rules" "The rules of the :compustat view for :income or :balance."]
+     ["edgar.api/reclass-rules" "The rules of the :reclassified view for :income or :balance."]
      ["edgar.api/unmapped-concepts" "XBRL names met in this session that belong to no line item."
       {"top" "Only this many, the most frequent first"}]
      ["edgar.api/save-unmapped-concepts!" "Write that list to a file."
@@ -84,6 +85,8 @@
      ["edgar.api/filings-dataset" "The same as a dataset, with the options of e/filings."]
      ["edgar.api/filing" "The latest filing of a form."
       {"n" "How many filings to go back; 0 is the latest"}]
+     ["edgar.api/fund" "A mutual fund or ETF by ticker, series id or class id: its ids and share classes."]
+     ["edgar.api/fund-filings" "The filings of one fund. Its trust, which has the CIK, often files for many."]
      ["edgar.api/latest-effective-filing" "The latest filing of a form, or its amendment if that is newer."]
      ["edgar.api/filing-by-accession" "The filing with an accession number."]
      ["edgar.api/search-filings" "Full-text search in all filings since 2001."
@@ -101,7 +104,8 @@
       {"n" "Only the table at this position, counted from 0"
        "min-rows" "Leave out tables with fewer rows"
        "min-cols" "Leave out tables with fewer columns"}]
-     ["edgar.api/obj" "Forms 3, 4, 5, 13F and 13D/G as data."]
+     ["edgar.api/obj" "Forms 3, 4, 5, 13F, 13D/G, D, NPORT-P (fund portfolios) and DEF 14A (proxy statements) as data."]
+     ["edgar.api/exec-comp" "Executive pay: the Summary Compensation Table of a proxy statement, one row per person and year."]
      ["edgar.api/exhibits" "The exhibits of a filing."]
      ["edgar.api/exhibit" "The exhibit of a type, such as \"EX-21.1\"."]
      ["edgar.api/filing-index" "All documents of a filing, and who filed it."]

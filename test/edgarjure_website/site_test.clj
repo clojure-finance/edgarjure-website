@@ -110,13 +110,6 @@
     (is (str/includes? (site/sitemap) (str "<loc>" (config/full-url path) "</loc>")) path))
   (is (fs/regular-file? (fs/path site/assets-dir "img/preview.png"))))
 
-(deftest compustat-is-named-only-where-needed
-  ;; The name of an option of the library; besides that, the footer's notice.
-  (doseq [[file html] @rendered
-          :let [[head body] (str/split html #"</head>" 2)
-                [content footer] (str/split body #"<footer" 2)]]
-    (is (not (re-find #"(?i)compustat|S&amp;P" head)) (str "in the head of " file))
-    (is (or (#{"guide/statements/index.html" "guide/reference/index.html"} file)
-            (not (re-find #"(?i)compustat" content)))
-        (str "on " file))
-    (is (str/includes? footer "is a registered trademark of S&amp;P Global") file)))
+(deftest no-page-names-compustat
+  (doseq [[file html] @rendered]
+    (is (not (re-find #"(?i)compustat|S&amp;P Global" html)) file)))

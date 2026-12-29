@@ -31,6 +31,8 @@
       (example "statements" "ratios")
       [:p "Unlike the statements, ratios use the figures first reported in each year's own 10-K, "
        "not later restatements."]
+      [:p "With " [:code ":form \"10-Q\""] " there is a row for every quarter, with income and cash flows "
+       "over the last twelve months."]
       [:p "Without " [:code ":shape :wide"] ", each row also has the numerator and the denominator, "
        "so you can check a ratio against the filing. "
        [:code "(e/ratio-definitions)"] " says what each one is made of."])]
@@ -45,8 +47,8 @@
        [:dd "The default: one set of names, latest figures."]
        [:dt [:code ":standardized"]]
        [:dd "Also fills gaps by arithmetic, such as gross profit from revenue and cost."]]
-      [:p "A fourth view, " [:code ":compustat"] ", also adds edgarjure's own approximations of some widely "
-       "used items, computed from public filings. It is not Compustat data and no substitute for it."]
+      [:p "A fourth view, " [:code ":reclassified"] ", also adds line items that put companies on one footing, "
+       "such as " [:code "\"SG&A (Reclassified)\""] ". They are approximations, computed from public filings."]
       [:p "Derived rows say so, and name what they were derived from."]
       (example "statements" "derived"))]
     ["industries" "Banks, insurers and REITs"
