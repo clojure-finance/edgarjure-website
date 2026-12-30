@@ -6,7 +6,7 @@
   {:slug "statements"
    :title "Financial statements"
    :description "Income statement, balance sheet, cash flow and ratios as datasets, with one set of line items for all companies, foreign ones included."
-   :summary "Income statement, balance sheet, cash flow and ratios. The many tags companies use are mapped to one set of line items."
+   :summary "Income statement, balance sheet, cash flow and ratios, also for foreign companies. The many tags companies use are mapped to one set of line items."
    :lead "Companies tag the same line item in different ways. edgarjure maps these tags to one set of names, so that “Revenue” is a column you can compare."
    :old-id "statements"
    :sections
