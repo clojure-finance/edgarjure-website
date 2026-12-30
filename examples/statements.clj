@@ -50,3 +50,9 @@
     (ds/select-columns [:end "Net Interest Income"
                         "Provision for Credit Losses" "Net Income"])
     (ds/head 3))
+
+;;; foreign
+(-> (e/income "SAP")
+    (ds/filter-column :line-item #{"Revenue" "Net Income"})
+    (ds/select-columns [:end :line-item :val :unit :form])
+    (ds/head 4))

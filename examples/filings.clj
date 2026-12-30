@@ -32,10 +32,22 @@
      (filter #(some #{"iPhone"} (get % "col_0")))
      first)
 
+;;; facts
+(def revenue "RevenueFromContractWithCustomerExcludingAssessedTax")
+
+(-> (e/filing-facts f :concept revenue :axis "ProductOrServiceAxis")
+    (ds/unique-by-column :dimensions) ; the latest year of each
+    (ds/select-columns [:dimensions :val]))
+
 ;;; pay
 (-> (e/exec-comp (e/filing "AAPL" :form "DEF 14A"))
     (ds/select-columns [:name :year :salary :stock-awards :total])
     (ds/head 4))
+
+;;; pay-vs-performance
+(-> (e/pay-vs-performance (e/filing "AAPL" :form "DEF 14A"))
+    (ds/select-columns [:end :peo :peo-total :peo-actually-paid
+                        :tsr :peer-tsr]))
 
 ;;; exhibits
 (->> (e/exhibits f)

@@ -4,8 +4,8 @@
 (def topic
   {:slug "filings"
    :title "Filings and their text"
-   :description "Find SEC filings and read them: full text, single sections such as Risk Factors, tables, executive pay and exhibits."
-   :summary "Filings as HTML or plain text, single sections such as Risk Factors, tables as datasets, and executive pay."
+   :description "Find SEC filings and read them: full text, single sections such as Risk Factors, tables, tagged figures by segment, executive pay and exhibits."
+   :summary "Filings as HTML or plain text, single sections such as Risk Factors, tables as datasets, figures by segment or product, and executive pay."
    :lead "Find a filing, then take from it what you need: a section, a table, an exhibit or the whole text."
    :old-id "filings"
    :sections
@@ -34,6 +34,17 @@
      (list
       [:p "Every data table becomes a dataset, with numbers as numbers. Apple's sales by product, in millions of dollars:"]
       (example "filings" "tables"))]
+    ["facts" "Tagged figures: segments and products"
+     (list
+      [:p "Companies also tag their figures in XBRL, and many of them more than once: for the whole "
+       "company and broken down along an axis, such as products, segments or countries. "
+       [:code "e/filing-facts"] " reads all tagged facts of one filing. The same sales by product, in dollars:"]
+      (example "filings" "facts")
+      [:p [:code ":dimensions"] " maps each axis to its member, with the names of the filing; the prefix "
+       [:code "aapl"] " marks what Apple defined for itself. Without options you get every fact, "
+       "the cover page and the comparative figures of earlier years included; "
+       [:code ":dimensions? false"] " keeps only the values of the whole company. "
+       "A filing without XBRL gives an empty dataset."])]
     ["pay" "Executive pay"
      (list
       [:p "A proxy statement, form DEF 14A, says what the top executives earned. " [:code "e/exec-comp"]
@@ -41,7 +52,15 @@
       (example "filings" "pay")
       [:p "The other columns have the position, bonus, options and the remaining parts of the total. "
        "Every company lays out this table in its own way, so " [:code ":adds-up?"]
-       " says whether the parts sum to the total. Proxy statements have this table since 2007."])]
+       " says whether the parts sum to the total. Proxy statements have this table since 2007."]
+      [:p "Since 2023 they also compare pay with performance. " [:code "e/pay-vs-performance"]
+       " has one row per fiscal year, with the chief executive in " [:code ":peo"] ":"]
+      (example "filings" "pay-vs-performance")
+      [:p [:code ":peo-actually-paid"] " is the total with stock and option awards at their value of the year. "
+       [:code ":tsr"] " and " [:code ":peer-tsr"] " say what 100 dollars in the stock and in its peer group "
+       "had become since the start of the table's first year. The other columns have the same two "
+       "pay figures as averages of the other top executives, net income and the measure the company "
+       "names as the most important one for its pay."])]
     ["exhibits" "Exhibits"
      (list
       [:p "Contracts, lists of subsidiaries and press releases are attached as exhibits."]

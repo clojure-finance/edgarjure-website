@@ -3,5 +3,5 @@
 ;; examples and for every page.
 {:paths ["src" "examples"]
  :deps {org.clojure/clojure {:mvn/version "1.12.4"}
-        com.github.clojure-finance/edgarjure {:mvn/version "0.5.16"}}
+        com.github.clojure-finance/edgarjure {:mvn/version "0.5.17"}}
  :aliases {:record {:main-opts ["-m" "record"]}}}

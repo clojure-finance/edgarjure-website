@@ -29,7 +29,7 @@
    "end-date" "Only periods that end on or before this day, \"YYYY-MM-DD\""})
 
 (def ^:private statement-form
-  {"form" "\"10-K\" or \"10-Q\""})
+  {"form" "\"10-K\" or \"10-Q\". For foreign companies they also read Forms 20-F and 40-F, and Form 6-K"})
 
 (def groups
   "Id, heading, and for each function its name, what it does and the options
@@ -61,10 +61,11 @@
      ["edgar.api/cashflow" "The cash flow statement." statement-form]
      ["edgar.api/financials" "All three, as a map with :income, :balance and :cashflow." statement-form]
      ["edgar.api/ratios" "Fifteen financial ratios per fiscal year or quarter."
-      {"form" "\"10-K\" for fiscal years, \"10-Q\" for every quarter, over the last twelve months"}]
+      {"form" "\"10-K\" for fiscal years, \"10-Q\" for every quarter, over the last twelve months. For foreign companies they also read Forms 20-F and 40-F, and Form 6-K"}]
      ["edgar.api/ratio-definitions" "What each ratio is made of."]
      ["edgar.api/concepts-for" "The XBRL names behind each line item of :income, :balance or :cash-flow."
-      {"industry" ":standard, :bank, :insurance or :reit"}]
+      {"industry" ":standard, :bank, :insurance or :reit"
+       "taxonomy" "\"us-gaap\", or \"ifrs-full\" for the names of companies that report under IFRS"}]
      ["edgar.api/reclass-rules" "The rules of the :reclassified view for :income or :balance."]
      ["edgar.api/unmapped-concepts" "XBRL names met in this session that belong to no line item."
       {"top" "Only this many, the most frequent first"}]
@@ -104,8 +105,14 @@
       {"n" "Only the table at this position, counted from 0"
        "min-rows" "Leave out tables with fewer rows"
        "min-cols" "Leave out tables with fewer columns"}]
+     ["edgar.api/filing-facts" "All XBRL facts of one filing, also those broken down along an axis, such as revenue by product or segment, and the tags a company defines for itself."
+      {"concept" "Only these XBRL names, one or several; by default all"
+       "axis" "Only facts broken down along this axis, or one of several, such as \"ProductOrServiceAxis\""
+       "dimensions?" "false for only the values of the whole company, true for only those broken down along an axis; by default both"
+       "text-blocks?" "Also whole notes and tables that are tagged as one fact, as text"}]
      ["edgar.api/obj" "Forms 3, 4, 5, 13F, 13D/G, D, NPORT-P (fund portfolios) and DEF 14A (proxy statements) as data."]
      ["edgar.api/exec-comp" "Executive pay: the Summary Compensation Table of a proxy statement, one row per person and year."]
+     ["edgar.api/pay-vs-performance" "The pay-versus-performance table of a proxy statement, which they have since 2023: one row per fiscal year with the pay of the chief executive and of the other top executives, the return of the stock and net income."]
      ["edgar.api/exhibits" "The exhibits of a filing."]
      ["edgar.api/exhibit" "The exhibit of a type, such as \"EX-21.1\"."]
      ["edgar.api/filing-index" "All documents of a filing, and who filed it."]

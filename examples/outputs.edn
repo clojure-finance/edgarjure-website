@@ -1,6 +1,6 @@
 ;; Written by `bb record`. Do not edit.
-{:version "0.5.16",
- :date "2026-12-29",
+{:version "0.5.17",
+ :date "2026-12-30",
  :api
  {"edgar.api/balance"
   {:arguments ["ticker-or-cik"],
@@ -44,7 +44,9 @@
   "edgar.api/concepts" {:arguments ["ticker-or-cik"], :options []},
   "edgar.api/concepts-for"
   {:arguments ["statement"],
-   :options [{:name "industry", :default ":standard"}]},
+   :options
+   [{:name "industry", :default ":standard"}
+    {:name "taxonomy", :default "\"us-gaap\""}]},
   "edgar.api/daily-filings"
   {:arguments ["date"], :options [{:name "form"} {:name "filter-fn"}]},
   "edgar.api/disable-disk-cache!" {:arguments [], :options []},
@@ -76,6 +78,13 @@
   {:arguments ["accession-number"], :options []},
   "edgar.api/filing-document"
   {:arguments ["filing-map" "doc-name"], :options []},
+  "edgar.api/filing-facts"
+  {:arguments ["filing-map"],
+   :options
+   [{:name "concept"}
+    {:name "axis"}
+    {:name "dimensions?"}
+    {:name "text-blocks?"}]},
   "edgar.api/filing-index" {:arguments ["filing-map"], :options []},
   "edgar.api/filings"
   {:arguments ["ticker-or-cik"],
@@ -152,6 +161,8 @@
     {:name "start-date"}
     {:name "end-date"}
     {:name "as-of"}]},
+  "edgar.api/pay-vs-performance"
+  {:arguments ["filing-map"], :options []},
   "edgar.api/pivot" {:arguments ["ds"], :options []},
   "edgar.api/quarterly-index"
   {:arguments ["year" "quarter"], :options [{:name "form"}]},
@@ -308,6 +319,26 @@
     :output
     {:text
      "({:type \"EX-4.1\", :name \"a10-kexhibit4109262026.htm\"}\n {:type \"EX-10.13\", :name \"a10-kexhibit101309262026.htm\"}\n {:type \"EX-10.14\", :name \"a10-kexhibit101409262026.htm\"}\n {:type \"EX-10.15\", :name \"a10-kexhibit101509262026.htm\"})"}},
+   "facts"
+   {:code
+    "(def revenue \"RevenueFromContractWithCustomerExcludingAssessedTax\")\n\n(-> (e/filing-facts f :concept revenue :axis \"ProductOrServiceAxis\")\n    (ds/unique-by-column :dimensions) ; the latest year of each\n    (ds/select-columns [:dimensions :val]))",
+    :output
+    {:columns
+     [{:name ":dimensions", :numeric? false}
+      {:name ":val", :numeric? true}],
+     :rows
+     [["{\"srt:ProductOrServiceAxis\" \"us-gaap:ProductMember\"}"
+       "355,533,000,000"]
+      ["{\"srt:ProductOrServiceAxis\" \"us-gaap:ServiceMember\"}"
+       "123,301,000,000"]
+      ["{\"srt:ProductOrServiceAxis\" \"aapl:IPhoneMember\"}"
+       "254,098,000,000"]
+      ["{\"srt:ProductOrServiceAxis\" \"aapl:MacMember\"}"
+       "37,929,000,000"]
+      ["{\"srt:ProductOrServiceAxis\" \"aapl:IPadMember\"}"
+       "27,929,000,000"]
+      ["{\"srt:ProductOrServiceAxis\" \"aapl:WearablesHomeandAccessoriesMember\"}"
+       "35,577,000,000"]]}},
    "item"
    {:code
     "(def risks (e/item f \"1A\"))\n\n{:title (:title risks)\n :words (count (clojure.string/split (:text risks) #\"\\s+\"))}",
@@ -349,6 +380,48 @@
       ["Tim Cook" "2024" "3,000,000" "58,088,946" "74,609,802"]
       ["Tim Cook" "2023" "3,000,000" "46,970,283" "63,209,845"]
       ["Kevan Parekh" "2025" "891,519" "18,433,135" "22,467,309"]]}},
+   "pay-vs-performance"
+   {:code
+    "(-> (e/pay-vs-performance (e/filing \"AAPL\" :form \"DEF 14A\"))\n    (ds/select-columns [:end :peo :peo-total :peo-actually-paid\n                        :tsr :peer-tsr]))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":peo", :numeric? false}
+      {:name ":peo-total", :numeric? true}
+      {:name ":peo-actually-paid", :numeric? true}
+      {:name ":tsr", :numeric? true}
+      {:name ":peer-tsr", :numeric? true}],
+     :rows
+     [["2025-09-27"
+       "Mr. Cook"
+       "74,294,811"
+       "108,423,733"
+       "233.880"
+       "279.510"]
+      ["2024-09-28"
+       "Mr. Cook"
+       "74,609,802"
+       "168,980,568"
+       "207.590"
+       "206.320"]
+      ["2023-09-30"
+       "Mr. Cook"
+       "63,209,845"
+       "106,643,588"
+       "155.240"
+       "132.030"]
+      ["2022-09-24"
+       "Mr. Cook"
+       "99,420,097"
+       "128,833,021"
+       "135.590"
+       "92.830"]
+      ["2021-09-25"
+       "Mr. Cook"
+       "98,734,394"
+       "311,845,801"
+       "131.690"
+       "136.940"]]}},
    "quarterly"
    {:code
     "(->> (e/quarterly-index 2025 4 :form \"10-K\")\n     (map #(select-keys % [:company-name :date-filed]))\n     (take 3))",
@@ -543,6 +616,21 @@
        "98,767,000,000"
        ":derived"
        "[\"Operating Cash Flow\" \"Capex\"]"]]}},
+   "foreign"
+   {:code
+    "(-> (e/income \"SAP\")\n    (ds/filter-column :line-item #{\"Revenue\" \"Net Income\"})\n    (ds/select-columns [:end :line-item :val :unit :form])\n    (ds/head 4))",
+    :output
+    {:columns
+     [{:name ":end", :numeric? false}
+      {:name ":line-item", :numeric? false}
+      {:name ":val", :numeric? true}
+      {:name ":unit", :numeric? false}
+      {:name ":form", :numeric? false}],
+     :rows
+     [["2025-12-31" "Net Income" "7,161,000,000" "EUR" "20-F"]
+      ["2025-12-31" "Revenue" "36,800,000,000" "EUR" "20-F"]
+      ["2024-12-31" "Net Income" "3,124,000,000" "EUR" "20-F"]
+      ["2024-12-31" "Revenue" "34,176,000,000" "EUR" "20-F"]]}},
    "long"
    {:code
     "(-> (e/balance \"AAPL\")\n    (ds/select-columns [:end :line-item :val :form :filed])\n    (ds/head 4))",
@@ -665,13 +753,13 @@
   "study"
   {"correlation"
    {:code "(dfn/spearmans-correlation (both :then) (both :now))",
-    :output {:text "0.41106719367588934"}},
+    :output {:text "0.3887179487179488"}},
    "gone"
    {:code
     "(->> (ds/rows margins)\n     (remove :now)\n     (mapv :company))",
     :output
     {:text
-     "[\"Avago Technologies LTD\"\n \"SHIRE PLC\"\n \"JUNIPER NETWORKS, INC.\"\n \"SCHLUMBERGER LIMITED/NV\"\n \"VMWARE LLC\"\n \"EMC CORP\"\n \"DEERE & CO\"\n \"ALLERGAN PLC\"\n \"YAHOO INC\"]"}},
+     "[\"Avago Technologies LTD\"\n \"SHIRE PLC\"\n \"JUNIPER NETWORKS, INC.\"\n \"SCHLUMBERGER LIMITED/NV\"\n \"VMWARE LLC\"\n \"EMC CORP\"\n \"DEERE & CO\"\n \"ABB Ltd\"\n \"ALLERGAN PLC\"\n \"YAHOO INC\"]"}},
    "margin"
    {:code
     "(defn margin-on\n  \"The latest operating margin known on a date, or nil if there is\n  none for a fiscal year that ended after `oldest`.\"\n  [cik date oldest]\n  (->> (ds/rows (e/ratios cik :as-of date))\n       (filter #(and (= \"Operating Margin\" (:ratio %))\n                     (pos? (compare (str (:end %)) oldest))))\n       first\n       :val))"},
@@ -690,6 +778,7 @@
       ["TEXAS INSTRUMENTS INCORPORATED" "0.329" "0.341"]
       ["REGENERON PHARMACEUTICALS, INC." "0.305" "0.249"]
       ["Apple Inc." "0.305" "0.320"]
+      ["Alibaba Group Holding Limited" "0.288" "0.049"]
       ["ALPHABET INC." "0.258" "0.320"]
       ["INTEL CORP" "0.253" "-0.042"]
       ["Avago Technologies LTD" "0.239" ""]
@@ -702,6 +791,7 @@
       ["Micron Technology, Inc." "0.185" "0.261"]
       ["SCHLUMBERGER LIMITED/NV" "0.184" ""]
       ["VMWARE LLC" "0.182" ""]
+      ["Baidu, Inc." "0.176" "-0.045"]
       ["APPLIED MATERIALS INC /DE" "0.175" "0.292"]
       ["PROCTER & GAMBLE CO" "0.155" "0.243"]
       ["Seagate Technology Holdings plc" "0.150" "0.208"]
@@ -709,10 +799,12 @@
       ["RTX CORPORATION" "0.130" "0.105"]
       ["EMC CORP" "0.115" ""]
       ["DEERE & CO" "0.109" ""]
+      ["ABB Ltd" "0.086" ""]
       ["BOEING CO" "0.077" "0.048"]
       ["CATERPILLAR INC" "0.069" "0.165"]
       ["HP INC." "0.053" "0.057"]
       ["HEWLETT PACKARD ENTERPRISE COMPANY" "0.029" "-0.013"]
+      ["STMicroelectronics N.V." "0.016" "0.015"]
       ["ALLERGAN PLC" "-0.200" ""]
       ["VERTEX PHARMACEUTICALS INC / MA" "-0.452" "0.348"]
       ["YAHOO INC" "-0.956" ""]]}},
@@ -739,6 +831,6 @@
       {:name ":median-then", :numeric? true}
       {:name ":median-now", :numeric? true}],
      :rows
-     [["highest" "8" "0.329" "0.320"]
-      ["middle" "8" "0.194" "0.261"]
-      ["lowest" "7" "0.069" "0.105"]]}}}}}
+     [["highest" "9" "0.305" "0.320"]
+      ["middle" "9" "0.185" "0.243"]
+      ["lowest" "8" "0.069" "0.105"]]}}}}}

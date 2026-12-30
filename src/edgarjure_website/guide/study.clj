@@ -86,8 +86,9 @@
       [:p "Then do this for the whole sample, at two dates ten years apart. " [:code "pmap"]
        " works on several companies at once, and edgarjure stays within the SEC's rate limit."]
       (example "study" "margins")
-      [:p "Of the 50 companies, 32 have a margin in 2016. For the others there is no recent operating "
-       "income: Merck, for one, does not report it as a line of its own, and Alibaba does not file 10-Ks."])]
+      [:p "Of the 50 companies, 36 have a margin in 2016. Foreign ones such as Alibaba are among them: "
+       "their annual reports on Form 20-F are read like a 10-K. For the others there is no recent "
+       "operating income: Merck, for one, does not report it as a line of its own."])]
     ["result" "The result"
      (list
       chart
@@ -99,10 +100,11 @@
       (example "study" "correlation"))]
     ["missing" "Look at what is missing"
      (list
-      [:p "Nine companies have a margin in 2016 but no recent one in 2026."]
+      [:p "Ten companies have a margin in 2016 but no recent one in 2026."]
       (example "study" "gone")
-      [:p "Some were bought, such as EMC, Shire and Allergan. Others still file, but without a recent operating "
-       "income under the usual names, such as Deere. The result holds only for the 23 that remain, and a "
-       "serious study would have to treat the two cases differently."]
+      [:p "Some were bought, such as EMC, Shire and Allergan. ABB ended its registration with the SEC "
+       "in 2024. Others still file, but without a recent operating income under the usual names, such as "
+       "Deere. The result holds only for the 26 that remain, and a serious study would have to treat "
+       "these cases differently."]
       [:p "A sample this small shows the method, not a finding about the market. To go further, take more "
        "companies from the frame, or repeat the comparison for every year."])]]})

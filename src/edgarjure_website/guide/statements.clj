@@ -5,7 +5,7 @@
 (def topic
   {:slug "statements"
    :title "Financial statements"
-   :description "Income statement, balance sheet, cash flow and ratios as datasets, with one set of line items for all companies."
+   :description "Income statement, balance sheet, cash flow and ratios as datasets, with one set of line items for all companies, foreign ones included."
    :summary "Income statement, balance sheet, cash flow and ratios. The many tags companies use are mapped to one set of line items."
    :lead "Companies tag the same line item in different ways. edgarjure maps these tags to one set of names, so that “Revenue” is a column you can compare."
    :old-id "statements"
@@ -57,4 +57,21 @@
      (list
       [:p "These industries have line items of their own. edgarjure recognizes them by the "
        "company's industry code."]
-      (example "statements" "bank"))]]})
+      (example "statements" "bank"))]
+    ["foreign" "Foreign companies"
+     (list
+      [:p "A foreign company files its annual report on Form 20-F, a Canadian one on Form 40-F, and "
+       "interim reports on Form 6-K. The statements and ratios read these like a 10-K and a 10-Q, "
+       "so the call stays the same. Values are in the currency the company reports in, which "
+       [:code ":unit"] " names."]
+      (example "statements" "foreign")
+      [:p "Many of these companies report under IFRS, the international accounting standard, with tags "
+       "of its own. They are mapped to the same line items, so " [:code "\"Revenue\""] " or "
+       [:code "\"Total Assets\""] " mean the same for all. A few line items exist only under IFRS, "
+       "such as " [:code "\"Finance Income\""] " and " [:code "\"Total Borrowings\""] "."]
+      [:p "Some companies add a translation of the latest year into US dollars. It is a row of its own, "
+       "and with " [:code ":shape :wide"] " a column " [:code "\"Revenue (USD)\""] " beside "
+       [:code "\"Revenue\""] "."]
+      [:p "Tagging the figures of a Form 6-K is voluntary, so " [:code ":form \"10-Q\""]
+       " gives nothing for many foreign companies. Those that tag only half-years have no single "
+       "quarters and no last twelve months."])]]})
